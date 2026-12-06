@@ -1,516 +1,285 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>إلى كيتي حبيبة بابا ❤️</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Cairo', sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى كيتي حبيبة بابا ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+:root{--pink:#ff4d79;--pink2:#ff1e56}
+body{background:#000;color:#fff;min-height:100vh;overflow-x:hidden;position:relative}
+.video-bg-wrapper{position:fixed;inset:0;width:100%;height:100%;z-index:0;overflow:hidden;pointer-events:none}
+#bg-video{width:100%;height:100%;object-fit:cover;filter:contrast(1.08) brightness(.85)}
+.video-overlay{position:fixed;inset:0;background:rgba(0,0,0,.52);z-index:1;pointer-events:none}
 
-        body {
-            background: #000000;
-            color: #fff;
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-        }
+/* المقدمة السينمائية */
+#intro-screen{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden;background:radial-gradient(ellipse at center,#35101f 0%,#10070d 48%,#020204 100%);transition:opacity 1s ease,visibility 1s ease}
+#intro-screen::before,#intro-screen::after{content:"";position:absolute;width: min(75vw,520px);height:min(75vw,520px);border:1px solid rgba(255,130,165,.22);border-radius:50%;animation:orbit 12s linear infinite}
+#intro-screen::after{width:min(95vw,680px);height:min(95vw,680px);border-color:rgba(255,130,165,.1);animation-direction:reverse;animation-duration:18s}
+.intro-content{position:relative;z-index:2;max-width:650px;animation:introRise 1.5s ease both}
+.intro-kicker{color:#ff9ab5;letter-spacing:5px;font-size:.8rem;margin-bottom:22px}
+.intro-title{font-size:clamp(2.2rem,8vw,4.8rem);font-weight:900;line-height:1.4;text-shadow:0 0 28px rgba(255,77,121,.6);animation:glow 3s ease-in-out infinite}
+.intro-sub{color:#f2dce3;margin:14px 0 32px;font-size:1.05rem}
+.intro-btn{border:1px solid rgba(255,180,200,.65);border-radius:50px;padding:13px 34px;color:white;background:linear-gradient(120deg,#9d183f,#ff4d79);font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 0 30px rgba(255,42,95,.35);transition:.3s}
+.intro-btn:hover{transform:translateY(-3px);box-shadow:0 0 42px rgba(255,42,95,.65)}
+@keyframes orbit{to{transform:rotate(360deg) scale(1.08)}}
+@keyframes introRise{from{opacity:0;transform:translateY(35px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes glow{50%{text-shadow:0 0 40px rgba(255,77,121,.95)}}
 
-        /* خلفية الفيديو الكاملة */
-        .video-bg-wrapper {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            overflow: hidden;
-            pointer-events: none;
-        }
+/* شاشة الباسورد */
+#login-screen{position:fixed;inset:0;background:radial-gradient(ellipse at 20% 20%,rgba(116,24,59,.42),transparent 45%),radial-gradient(ellipse at 80% 80%,rgba(48,28,78,.35),transparent 48%),rgba(5,5,9,.97);backdrop-filter:blur(14px);display:none;flex-direction:column;justify-content:center;align-items:center;z-index:1000;padding:20px;opacity:1;transition:opacity .8s ease,visibility .8s ease}
+#login-screen::before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(255,42,95,.12);filter:blur(65px);animation:floatGlow 6s ease-in-out infinite alternate}
+@keyframes floatGlow{to{transform:translate(70px,-35px) scale(1.35)}}
+.login-box{position:relative;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.18);box-shadow:0 0 45px rgba(255,42,95,.24),inset 0 0 25px rgba(255,255,255,.025);padding:40px 30px;border-radius:24px;text-align:center;max-width:380px;width:100%;animation:popIn .8s ease both}
+.login-box h2{font-size:1.7rem;margin-bottom:10px;color:#ff4d79;text-shadow:0 0 15px rgba(255,77,121,.45)}
+.login-box p{font-size:.95rem;color:#d6d6d6;margin-bottom:25px}
+.login-box input{width:100%;padding:14px;border-radius:12px;border:1px solid rgba(255,77,121,.5);background:rgba(0,0,0,.65);color:#fff;font-size:1.2rem;text-align:center;outline:none;margin-bottom:15px;letter-spacing:2px;transition:.3s}
+.login-box input:focus{border-color:#ff2a5f;box-shadow:0 0 15px rgba(255,42,95,.5)}
+.btn-glow{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(45deg,#ff1e56,#ff4d79);color:white;font-size:1.1rem;font-weight:700;cursor:pointer;box-shadow:0 5px 20px rgba(255,30,86,.5);transition:transform .2s,box-shadow .2s}
+.btn-glow:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,30,86,.8)}
+#error-msg{color:#ff5c5c;font-size:.9rem;margin-top:12px;display:none}
 
-        #bg-video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            filter: contrast(1.08) brightness(0.85);
-        }
+/* المحتوى الرئيسي - مع الحفاظ على نصوصه */
+#main-content{display:none;position:relative;z-index:2;max-width:850px;margin:0 auto;padding:40px 20px 80px;text-align:center;animation:fadeIn 1.4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.sound-control{position:fixed;top:20px;right:20px;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.35);color:#fff;padding:8px 15px;border-radius:50px;cursor:pointer;z-index:100;font-size:.85rem;backdrop-filter:blur(8px);display:flex;align-items:center;gap:6px}
+.header-title{font-size:2.5rem;font-weight:900;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.9);margin-bottom:10px;margin-top:20px}
+.header-subtitle{font-size:1.1rem;color:#e8e8e8;margin-bottom:35px;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.counter-section{background:rgba(15,15,18,.68);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:25px 15px;margin-bottom:45px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.counter-title{font-size:1.2rem;color:#ff85a2;margin-bottom:20px;font-weight:700}
+.timer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.time-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:15px;padding:15px 5px}
+.time-box span{display:block;font-size:1.8rem;font-weight:900;color:#fff;text-shadow:0 0 12px rgba(255,77,121,.6)}
+.time-box small{font-size:.85rem;color:#d4d4d4}
+.gallery-title{font-size:1.6rem;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.9);margin-bottom:25px;font-weight:700}
+.gallery-stage{position:relative;max-width:560px;margin:0 auto 50px;padding:15px;background:rgba(15,15,18,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.gallery-slide{display:none;animation:photoIn .55s ease}
+.gallery-slide.active{display:block}
+.gallery-slide img{width:100%;height:clamp(260px,58vw,430px);object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.12);display:block}
+.photo-caption{font-size:1.05rem;color:#fff0f3;font-weight:600;line-height:1.6;padding:14px 5px 5px}
+.gallery-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.gallery-nav button{border:1px solid rgba(255,130,165,.55);background:rgba(255,77,121,.15);color:white;border-radius:50px;padding:9px 18px;cursor:pointer;font-weight:700}
+.gallery-nav button:hover{background:rgba(255,77,121,.4)}
+#slide-count{color:#ffd0dc;font-size:.9rem}
+@keyframes photoIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+.secret-section{margin-top:30px}
+#reveal-btn{max-width:260px;font-size:1.2rem;padding:16px 30px;border-radius:50px;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,30,86,.7)}70%{box-shadow:0 0 0 18px rgba(255,30,86,0)}100%{box-shadow:0 0 0 0 rgba(255,30,86,0)}}
 
-        /* طبقة تعتيم خفيفة عشان الكلام والصور يبانوا بوضوح فوق الفيديو */
-        .video-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.52);
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        /* شاشة الباسورد */
-        #login-screen {
-            position: fixed;
-            inset: 0;
-            background: rgba(8, 8, 10, 0.96);
-            backdrop-filter: blur(14px);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            padding: 20px;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
-        }
-
-        .login-box {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            box-shadow: 0 0 35px rgba(255, 42, 95, 0.25);
-            padding: 40px 30px;
-            border-radius: 24px;
-            text-align: center;
-            max-width: 380px;
-            width: 100%;
-        }
-
-        .login-box h2 {
-            font-size: 1.7rem;
-            margin-bottom: 10px;
-            color: #ff4d79;
-            text-shadow: 0 0 15px rgba(255, 77, 121, 0.45);
-        }
-
-        .login-box p {
-            font-size: 0.95rem;
-            color: #d6d6d6;
-            margin-bottom: 25px;
-        }
-
-        .login-box input {
-            width: 100%;
-            padding: 14px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 77, 121, 0.5);
-            background: rgba(0, 0, 0, 0.65);
-            color: #fff;
-            font-size: 1.2rem;
-            text-align: center;
-            outline: none;
-            margin-bottom: 15px;
-            letter-spacing: 2px;
-            transition: 0.3s;
-        }
-
-        .login-box input:focus {
-            border-color: #ff2a5f;
-            box-shadow: 0 0 15px rgba(255, 42, 95, 0.5);
-        }
-
-        .btn-glow {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 12px;
-            background: linear-gradient(45deg, #ff1e56, #ff4d79);
-            color: white;
-            font-size: 1.1rem;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 5px 20px rgba(255, 30, 86, 0.5);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .btn-glow:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(255, 30, 86, 0.8);
-        }
-
-        #error-msg {
-            color: #ff5c5c;
-            font-size: 0.9rem;
-            margin-top: 12px;
-            display: none;
-        }
-
-        /* المحتوى الرئيسي */
-        #main-content {
-            display: none;
-            position: relative;
-            z-index: 2;
-            max-width: 850px;
-            margin: 0 auto;
-            padding: 40px 20px 80px;
-            text-align: center;
-            animation: fadeIn 1.4s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* زر التحكم في صوت الفيديو */
-        .sound-control {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: rgba(0, 0, 0, 0.65);
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            color: #fff;
-            padding: 8px 15px;
-            border-radius: 50px;
-            cursor: pointer;
-            z-index: 100;
-            font-size: 0.85rem;
-            backdrop-filter: blur(8px);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .header-title {
-            font-size: 2.5rem;
-            font-weight: 900;
-            color: #fff;
-            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.9);
-            margin-bottom: 10px;
-            margin-top: 20px;
-        }
-
-        .header-subtitle {
-            font-size: 1.1rem;
-            color: #e8e8e8;
-            margin-bottom: 35px;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
-        }
-
-        /* قسم العداد */
-        .counter-section {
-            background: rgba(15, 15, 18, 0.68);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 20px;
-            padding: 25px 15px;
-            margin-bottom: 45px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-        }
-
-        .counter-title {
-            font-size: 1.2rem;
-            color: #ff85a2;
-            margin-bottom: 20px;
-            font-weight: 700;
-        }
-
-        .timer-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-        }
-
-        .time-box {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 15px;
-            padding: 15px 5px;
-        }
-
-        .time-box span {
-            display: block;
-            font-size: 1.8rem;
-            font-weight: 900;
-            color: #fff;
-            text-shadow: 0 0 12px rgba(255, 77, 121, 0.6);
-        }
-
-        .time-box small {
-            font-size: 0.85rem;
-            color: #d4d4d4;
-        }
-
-        /* ألبوم الصور */
-        .gallery-title {
-            font-size: 1.6rem;
-            color: #fff;
-            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
-            margin-bottom: 25px;
-            font-weight: 700;
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            margin-bottom: 50px;
-        }
-
-        .photo-card {
-            background: rgba(15, 15, 18, 0.72);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 20px;
-            padding: 15px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .photo-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 10px 25px rgba(255, 42, 95, 0.3);
-        }
-
-        .photo-card img {
-            width: 100%;
-            height: 300px;
-            object-fit: cover;
-            border-radius: 14px;
-            margin-bottom: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-        }
-
-        .photo-caption {
-            font-size: 1.05rem;
-            color: #fff0f3;
-            font-weight: 600;
-            line-height: 1.6;
-        }
-
-        /* قسم الرسالة المخفية */
-        .secret-section {
-            margin-top: 30px;
-        }
-
-        #reveal-btn {
-            max-width: 260px;
-            font-size: 1.2rem;
-            padding: 16px 30px;
-            border-radius: 50px;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(255, 30, 86, 0.7); }
-            70% { box-shadow: 0 0 0 18px rgba(255, 30, 86, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(255, 30, 86, 0); }
-        }
-
-        #love-letter {
-            display: none;
-            margin-top: 30px;
-            background: rgba(12, 12, 15, 0.88);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 77, 121, 0.55);
-            border-radius: 24px;
-            padding: 35px 25px;
-            box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
-            text-align: right;
-            line-height: 2;
-            font-size: 1.15rem;
-            color: #fff0f3;
-            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        @keyframes popIn {
-            from { opacity: 0; transform: scale(0.85); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        .signature {
-            margin-top: 25px;
-            text-align: left;
-            font-weight: 900;
-            font-size: 1.3rem;
-            color: #ff4d79;
-        }
-
-        @media (max-width: 500px) {
-            .header-title { font-size: 2rem; }
-            .time-box span { font-size: 1.4rem; }
-            .photo-card img { height: 260px; }
-        }
-    </style>
+/* الظرف والرسالة */
+#envelope-wrap{display:none;margin:30px auto 0;max-width:330px;cursor:pointer;perspective:900px}
+.envelope{height:190px;position:relative;background:linear-gradient(145deg,#ff9bb5,#d93669);border-radius:8px;box-shadow:0 15px 35px rgba(0,0,0,.45);overflow:visible}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(35deg,transparent 49%,rgba(255,255,255,.24) 50%,transparent 51%),linear-gradient(-35deg,transparent 49%,rgba(120,0,35,.18) 50%,transparent 51%);z-index:2}
+.envelope-flap{position:absolute;top:0;left:0;width:0;height:0;border-left:165px solid transparent;border-right:165px solid transparent;border-top:115px solid #ffbfd0;transform-origin:top;transition:transform .9s ease;z-index:4;filter:drop-shadow(0 3px 3px rgba(0,0,0,.15))}
+.envelope-heart{position:absolute;z-index:5;left:50%;top:58%;transform:translate(-50%,-50%);font-size:2.2rem}
+.envelope-hint{color:#ffd6e0;margin-top:18px;font-size:.95rem}
+#envelope-wrap.open .envelope-flap{transform:rotateX(180deg);z-index:1}
+#envelope-wrap.open .envelope-heart{opacity:0;transition:.3s}
+#love-letter{display:none;margin-top:30px;background:rgba(12,12,15,.88);backdrop-filter:blur(10px);border:1px solid rgba(255,77,121,.55);border-radius:24px;padding:35px 25px;box-shadow:0 0 40px rgba(0,0,0,.8);text-align:right;line-height:2;font-size:1.15rem;color:#fff0f3;animation:popIn .8s cubic-bezier(.175,.885,.32,1.275)}
+@keyframes popIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+.signature{margin-top:25px;text-align:left;font-weight:900;font-size:1.3rem;color:#ff4d79}
+#final-btn{display:none;max-width:280px;margin:25px auto 0;padding:14px 25px;border:1px solid #ff9ab5;border-radius:50px;background:linear-gradient(45deg,#8e173e,#ff4d79);color:white;font-size:1.05rem;font-weight:700;cursor:pointer;box-shadow:0 0 25px rgba(255,42,95,.35)}
+#final-screen{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;text-align:center;padding:25px;background:radial-gradient(circle at center,#4b1028,#10060d 55%,#020204);opacity:0;transition:opacity 1s ease}
+#final-screen.show{opacity:1}
+.final-card{max-width:600px;animation:introRise 1.2s ease both}
+.final-heart{font-size:clamp(4rem,16vw,7rem);filter:drop-shadow(0 0 25px #ff4d79);animation:heartbeat 1.5s infinite}
+.final-message{font-size:clamp(1.7rem,6vw,3rem);font-weight:900;color:#fff;text-shadow:0 0 25px rgba(255,77,121,.8);margin:15px 0}
+.final-small{color:#f6dce5;font-size:1rem}
+@keyframes heartbeat{50%{transform:scale(1.14)}}
+@media(max-width:500px){.header-title{font-size:2rem}.time-box span{font-size:1.4rem}.timer-grid{gap:7px}.time-box{padding:12px 3px}.photo-caption{font-size:1rem}.login-box{padding:34px 22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
+<div class="video-bg-wrapper">
+    <video id="bg-video" loop playsinline preload="auto"><source src="video_1.mp4" type="video/mp4"></video>
+</div>
+<div class="video-overlay"></div>
 
-    <!-- خلفية الفيديو -->
-    <div class="video-bg-wrapper">
-        <video id="bg-video" loop playsinline preload="auto">
-            <source src="video_1.mp4" type="video/mp4">
-        </video>
+<!-- المقدمة السينمائية -->
+<div id="intro-screen">
+    <div class="intro-content">
+        <div class="intro-kicker">A LITTLE WORLD, JUST FOR YOU</div>
+        <h1 class="intro-title">حكاية صغيرة<br>لقلب غالي ❤️</h1>
+        <p class="intro-sub">كل الحكاية بتبدأ بضغطة واحدة...</p>
+        <button class="intro-btn" onclick="startExperience()">ابدأي الحكاية ✨</button>
     </div>
-    <div class="video-overlay"></div>
+</div>
 
-    <!-- شاشة الباسورد -->
-    <div id="login-screen">
-        <div class="login-box">
-            <h2>مكاننا الخاص ❤️</h2>
-            <p>اكتبي الباسورد ينن عيوني</p>
-            <input type="text" id="password-input" placeholder="اكتبي الباسورد هنا..." autocomplete="off">
-            <button class="btn-glow" onclick="checkPassword()">دخول ✨</button>
-            <p id="error-msg">الباسورد غلط يا روحي.. جربي تاني ❤️</p>
-        </div>
+<!-- شاشة الباسورد -->
+<div id="login-screen">
+    <div class="login-box">
+        <h2>مكاننا الخاص ❤️</h2>
+        <p>اكتبي الباسورد ينن عيوني</p>
+        <input type="text" id="password-input" placeholder="اكتبي الباسورد هنا..." autocomplete="off">
+        <button class="btn-glow" onclick="checkPassword()">دخول ✨</button>
+        <p id="error-msg">الباسورد غلط يا روحي.. جربي تاني ❤️</p>
     </div>
+</div>
 
-    <!-- محتوى الموقع الرئيسي -->
-    <div id="main-content">
-        <button class="sound-control" onclick="toggleSound()" id="sound-btn">
-            🔊 كتم الصوت
-        </button>
+<!-- المحتوى الرئيسي -->
+<div id="main-content">
+    <button class="sound-control" onclick="toggleSound()" id="sound-btn">🔊 كتم الصوت</button>
+    <h1 class="header-title">بعشقك ي نبض قلبي ❤️</h1>
+    <p class="header-subtitle">كل لحظة معاكي هي أحلى حاجة حصلتلي في حياتي</p>
 
-        <h1 class="header-title">بعشقك ي نبض قلبي ❤️</h1>
-        <p class="header-subtitle">كل لحظة معاكي هي أحلى حاجة حصلتلي في حياتي</p>
-
-        <!-- العداد -->
-        <div class="counter-section">
-            <div class="counter-title">3/12/2026 عداد علاقتنا انشاء الله مش هيقف غير لما ربنا يفتكرني ✨</div>
-            <div class="timer-grid">
-                <div class="time-box">
-                    <span id="days">0</span>
-                    <small>يوم</small>
-                </div>
-                <div class="time-box">
-                    <span id="hours">0</span>
-                    <small>ساعة</small>
-                </div>
-                <div class="time-box">
-                    <span id="minutes">0</span>
-                    <small>دقيقة</small>
-                </div>
-                <div class="time-box">
-                    <span id="seconds">0</span>
-                    <small>ثانية</small>
-                </div>
-            </div>
-        </div>
-
-        <!-- ألبوم الصور -->
-        <h2 class="gallery-title">أجمل بنوته ف الكون 📸</h2>
-        <div class="gallery-grid">
-            <div class="photo-card">
-                <img src="1.jpg" alt="صورة 1">
-                <p class="photo-caption">أحلى صدفة في عمري كله ❤️</p>
-            </div>
-
-            <div class="photo-card">
-                <img src="2.jpg" alt="صورة 2">
-                <p class="photo-caption">معاكي إنتي بس الدنيا بتضحكلي ✨</p>
-            </div>
-
-            <div class="photo-card">
-                <img src="3.jpg" alt="صورة 3">
-                <p class="photo-caption">ربنا يديمك نعمة في حياتي يا شوشتي 💍</p>
-            </div>
-
-            <div class="photo-card">
-                <img src="4.jpg" alt="صورة 4">
-                <p class="photo-caption">أنتي المكان اللي قلبي بيرتاح فيه 🏡💗</p>
-            </div>
-        </div>
-
-        <!-- زر الرسالة -->
-        <div class="secret-section">
-            <button id="reveal-btn" class="btn-glow" onclick="showLetter()">اضغطي هنا 💌</button>
-
-            <div id="love-letter">
-                <p>
-                    إنتي مش بس حبيبتي، إنتي صاحبتي وأختي وبنتي وكل دنيتي ضحكتك لوحدها كفيلة تنسيني أي تعب أو ضغط في يومي وعينيكي فيها سحر بيخطفني كل مرة ببصلك فيها كأني بشوفك لأول مرة ربنا يخليكي ليا وميحرمنيش من طيبة قلبك ولا من وجودك في حياتي أبدا
-                    <br><br>
-                    بوعدك ي روح قلبي إني هفضل جنبك في الحلوة قبل المرة وهفضل سندك وضهرك في أي وقت تحتاجيني فيه كل يوم بيعدي وإحنا سوا حبي ليكي بيكبر أكتر وأكتر بحبك أوي يا أغلى حاجة في حياتي
-                </p>
-                <div class="signature">— من بابا كيتي  ❤️</div>
-            </div>
+    <div class="counter-section">
+        <div class="counter-title">3/12/2026 عداد علاقتنا انشاء الله مش هيقف غير لما ربنا يفتكرني ✨</div>
+        <div class="timer-grid">
+            <div class="time-box"><span id="days">0</span><small>يوم</small></div>
+            <div class="time-box"><span id="hours">0</span><small>ساعة</small></div>
+            <div class="time-box"><span id="minutes">0</span><small>دقيقة</small></div>
+            <div class="time-box"><span id="seconds">0</span><small>ثانية</small></div>
         </div>
     </div>
 
-    <script>
-        const bgVideo = document.getElementById('bg-video');
-        let isMuted = false;
+    <h2 class="gallery-title">أجمل بنوته ف الكون 📸</h2>
+    <div class="gallery-stage">
+        <div class="gallery-slide active"><img src="1.jpg" alt="صورة 1"><p class="photo-caption">أحلى صدفة في عمري كله ❤️</p></div>
+        <div class="gallery-slide"><img src="2.jpg" alt="صورة 2"><p class="photo-caption">معاكي إنتي بس الدنيا بتضحكلي ✨</p></div>
+        <div class="gallery-slide"><img src="3.jpg" alt="صورة 3"><p class="photo-caption">ربنا يديمك نعمة في حياتي يا شوشتي 💍</p></div>
+        <div class="gallery-slide"><img src="4.jpg" alt="صورة 4"><p class="photo-caption">أنتي المكان اللي قلبي بيرتاح فيه 🏡💗</p></div>
+        <div class="gallery-nav">
+            <button type="button" onclick="changeSlide(-1)">❮ السابقة</button>
+            <span id="slide-count">1 / 4</span>
+            <button type="button" onclick="changeSlide(1)">التالية ❯</button>
+        </div>
+    </div>
 
-        // التحقق من الباسورد وتشغيل الفيديو بالصوت
-        function checkPassword() {
-            const input = document.getElementById('password-input').value.trim();
-            const errorMsg = document.getElementById('error-msg');
+    <div class="secret-section">
+        <button id="reveal-btn" class="btn-glow" onclick="showEnvelope()">اضغطي هنا 💌</button>
+        <div id="envelope-wrap" onclick="openEnvelope()">
+            <div class="envelope"><div class="envelope-flap"></div><div class="envelope-heart">❤️</div></div>
+            <p class="envelope-hint">اضغطي على الظرف عشان تفتحي الرسالة 💌</p>
+        </div>
+        <div id="love-letter">
+            <p>
+                إنتي مش بس حبيبتي، إنتي صاحبتي وأختي وبنتي وكل دنيتي ضحكتك لوحدها كفيلة تنسيني أي تعب أو ضغط في يومي وعينيكي فيها سحر بيخطفني كل مرة ببصلك فيها كأني بشوفك لأول مرة ربنا يخليكي ليا وميحرمنيش من طيبة قلبك ولا من وجودك في حياتي أبدا
+                <br><br>
+                بوعدك ي روح قلبي إني هفضل جنبك في الحلوة قبل المرة وهفضل سندك وضهرك في أي وقت تحتاجيني فيه كل يوم بيعدي وإحنا سوا حبي ليكي بيكبر أكتر وأكتر بحبك أوي يا أغلى حاجة في حياتي
+            </p>
+            <div class="signature">— من بابا كيتي  ❤️</div>
+        </div>
+        <button id="final-btn" onclick="showFinal()">وفيه مفاجأة أخيرة ليكي... ✨</button>
+    </div>
+</div>
 
-            if (input === '22/8' || input === '22-8' || input === '2208' || input === '22/08') {
-                document.getElementById('login-screen').style.opacity = '0';
-                setTimeout(() => {
-                    document.getElementById('login-screen').style.display = 'none';
-                    document.getElementById('main-content').style.display = 'block';
-                }, 800);
+<!-- المفاجأة الأخيرة -->
+<div id="final-screen">
+    <div class="final-card">
+        <div class="final-heart">❤️</div>
+        <div class="final-message">إنتي أجمل حكاية في حياتي</div>
+        <p class="final-small">ربنا يديم ضحكتك ونورك في الدنيا ❤️</p>
+    </div>
+</div>
 
-                // تشغيل الفيديو مع الصوت
-                bgVideo.muted = false;
-                bgVideo.volume = 1;
-                bgVideo.play().then(() => {
-                    isMuted = false;
-                    document.getElementById('sound-btn').innerText = '🔊 كتم الصوت';
-                }).catch(() => {
-                    // احتياطي لو المتصفح منع الصوت لأي سبب يشغله صامت ويظهر زر فتح الصوت
-                    bgVideo.muted = true;
-                    bgVideo.play().catch(() => {});
-                    isMuted = true;
-                    document.getElementById('sound-btn').innerText = '🔇 تشغيل الصوت';
-                });
-            } else {
-                errorMsg.style.display = 'block';
-            }
-        }
+<script>
+const bgVideo = document.getElementById('bg-video');
+let isMuted = false;
+let currentSlide = 0;
+const slides = document.querySelectorAll('.gallery-slide');
 
-        document.getElementById('password-input').addEventListener('keypress', function (e) {
-            if (e.key === 'Enter') {
-                checkPassword();
-            }
+function startExperience(){
+    const intro = document.getElementById('intro-screen');
+    intro.style.opacity = '0';
+    intro.style.visibility = 'hidden';
+    setTimeout(()=>{
+        intro.style.display = 'none';
+        document.getElementById('login-screen').style.display = 'flex';
+    },900);
+}
+
+function checkPassword(){
+    const input = document.getElementById('password-input').value.trim();
+    const errorMsg = document.getElementById('error-msg');
+    if(input === '22/8' || input === '22-8' || input === '2208' || input === '22/08'){
+        const login = document.getElementById('login-screen');
+        login.style.opacity = '0';
+        setTimeout(()=>{
+            login.style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+        },800);
+        bgVideo.muted = false;
+        bgVideo.volume = 1;
+        bgVideo.play().then(()=>{
+            isMuted = false;
+            document.getElementById('sound-btn').innerText = '🔊 كتم الصوت';
+        }).catch(()=>{
+            bgVideo.muted = true;
+            bgVideo.play().catch(()=>{});
+            isMuted = true;
+            document.getElementById('sound-btn').innerText = '🔇 تشغيل الصوت';
         });
+    }else{
+        errorMsg.style.display = 'block';
+    }
+}
+document.getElementById('password-input').addEventListener('keypress',e=>{
+    if(e.key === 'Enter') checkPassword();
+});
 
-        function toggleSound() {
-            const btn = document.getElementById('sound-btn');
-            if (isMuted) {
-                bgVideo.muted = false;
-                bgVideo.volume = 1;
-                bgVideo.play().then(() => {
-                    btn.innerText = '🔊 كتم الصوت';
-                    isMuted = false;
-                }).catch(() => {
-                    bgVideo.muted = true;
-                    btn.innerText = '🔇 تشغيل الصوت';
-                    isMuted = true;
-                });
-            } else {
-                bgVideo.muted = true;
-                btn.innerText = '🔇 تشغيل الصوت';
-                isMuted = true;
-            }
-        }
+function toggleSound(){
+    const btn = document.getElementById('sound-btn');
+    if(isMuted){
+        bgVideo.muted = false;
+        bgVideo.volume = 1;
+        bgVideo.play().then(()=>{
+            btn.innerText = '🔊 كتم الصوت';
+            isMuted = false;
+        }).catch(()=>{
+            bgVideo.muted = true;
+            btn.innerText = '🔇 تشغيل الصوت';
+            isMuted = true;
+        });
+    }else{
+        bgVideo.muted = true;
+        btn.innerText = '🔇 تشغيل الصوت';
+        isMuted = true;
+    }
+}
 
-        // العداد المباشر من يوم 3/12/2026
-        const startDate = new Date('2026-12-03T00:00:00').getTime();
+const startDate = new Date('2026-12-03T00:00:00').getTime();
+function updateCounter(){
+    const diff = new Date().getTime() - startDate;
+    if(diff > 0){
+        document.getElementById('days').innerText = Math.floor(diff/(1000*60*60*24));
+        document.getElementById('hours').innerText = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+        document.getElementById('minutes').innerText = Math.floor((diff%(1000*60*60))/(1000*60));
+        document.getElementById('seconds').innerText = Math.floor((diff%(1000*60))/1000);
+    }
+}
+setInterval(updateCounter,1000);
+updateCounter();
 
-        function updateCounter() {
-            const now = new Date().getTime();
-            const diff = now - startDate;
+function changeSlide(direction){
+    slides[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + direction + slides.length) % slides.length;
+    slides[currentSlide].classList.add('active');
+    document.getElementById('slide-count').innerText = (currentSlide+1) + ' / ' + slides.length;
+}
 
-            if (diff > 0) {
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-                document.getElementById('days').innerText = days;
-                document.getElementById('hours').innerText = hours;
-                document.getElementById('minutes').innerText = minutes;
-                document.getElementById('seconds').innerText = seconds;
-            }
-        }
-        setInterval(updateCounter, 1000);
-        updateCounter();
-
-        // إظهار الرسالة عند الضغط على الزر
-        function showLetter() {
-            const letter = document.getElementById('love-letter');
-            const btn = document.getElementById('reveal-btn');
-            btn.style.display = 'none';
-            letter.style.display = 'block';
-        }
-    </script>
+function showEnvelope(){
+    document.getElementById('reveal-btn').style.display = 'none';
+    document.getElementById('envelope-wrap').style.display = 'block';
+    document.getElementById('envelope-wrap').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function openEnvelope(){
+    const wrap = document.getElementById('envelope-wrap');
+    if(wrap.classList.contains('open')) return;
+    wrap.classList.add('open');
+    setTimeout(()=>{
+        wrap.style.display = 'none';
+        document.getElementById('love-letter').style.display = 'block';
+        document.getElementById('final-btn').style.display = 'block';
+        document.getElementById('love-letter').scrollIntoView({behavior:'smooth',block:'center'});
+    },950);
+}
+function showFinal(){
+    const finalScreen = document.getElementById('final-screen');
+    finalScreen.style.display = 'flex';
+    requestAnimationFrame(()=>finalScreen.classList.add('show'));
+}
+</script>
 </body>
 </html>
