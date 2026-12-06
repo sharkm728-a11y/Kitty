@@ -87,8 +87,20 @@ const error=document.getElementById("error-msg");
 if(["22/8","22-8","2208","22/08"].includes(input)){
 error.style.display="none";const screen=document.getElementById("login-screen");screen.style.opacity="0";
 setTimeout(()=>{screen.style.display="none";document.getElementById("main-content").style.display="block"},700);
-bgVideo.muted=true;isMuted=true;bgVideo.play().catch(()=>{});
-document.getElementById("sound-btn").innerText="🔇 تشغيل الصوت";
+// تشغيل الفيديو بعد الضغط على الدخول
+bgVideo.muted = false;
+isMuted = false;
+
+bgVideo.play().then(() => {
+    document.getElementById("sound-btn").innerText =
+        "🔊 كتم الصوت";
+}).catch(() => {
+    bgVideo.muted = true;
+    isMuted = true;
+
+    document.getElementById("sound-btn").innerText =
+        "🔇 تشغيل الصوت";
+});
 }else{error.style.display="block"}
 }
 document.getElementById("password-input").addEventListener("keydown",e=>{if(e.key==="Enter")checkPassword()});
