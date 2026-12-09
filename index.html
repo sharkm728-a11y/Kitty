@@ -1,509 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>إلى كيتي حبيبة بابا ❤️</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
-:root{--pink:#ff4d79;--pink2:#ff1e56}
-body{background:#000;color:#fff;min-height:100vh;overflow-x:hidden;position:relative}
-.video-bg-wrapper{position:fixed;inset:0;width:100%;height:100%;z-index:0;overflow:hidden;pointer-events:none}
-#bg-video{width:100%;height:100%;object-fit:cover;filter:contrast(1.08) brightness(.85)}
-.video-overlay{position:fixed;inset:0;background:rgba(0,0,0,.52);z-index:1;pointer-events:none}
-
-/* المقدمة السينمائية */
-#intro-screen{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden;background:radial-gradient(ellipse at center,#35101f 0%,#10070d 48%,#020204 100%);transition:opacity 1s ease,visibility 1s ease}
-#intro-screen::before,#intro-screen::after{content:"";position:absolute;width: min(75vw,520px);height:min(75vw,520px);border:1px solid rgba(255,130,165,.22);border-radius:50%;animation:orbit 12s linear infinite}
-#intro-screen::after{width:min(95vw,680px);height:min(95vw,680px);border-color:rgba(255,130,165,.1);animation-direction:reverse;animation-duration:18s}
-.intro-content{position:relative;z-index:2;max-width:650px;animation:introRise 1.5s ease both}
-.intro-kicker{color:#ff9ab5;letter-spacing:5px;font-size:.8rem;margin-bottom:22px}
-.intro-title{font-size:clamp(2.2rem,8vw,4.8rem);font-weight:900;line-height:1.4;text-shadow:0 0 28px rgba(255,77,121,.6);animation:glow 3s ease-in-out infinite}
-.intro-sub{color:#f2dce3;margin:14px 0 32px;font-size:1.05rem}
-.intro-btn{border:1px solid rgba(255,180,200,.65);border-radius:50px;padding:13px 34px;color:white;background:linear-gradient(120deg,#9d183f,#ff4d79);font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 0 30px rgba(255,42,95,.35);transition:.3s}
-.intro-btn:hover{transform:translateY(-3px);box-shadow:0 0 42px rgba(255,42,95,.65)}
-@keyframes orbit{to{transform:rotate(360deg) scale(1.08)}}
-@keyframes introRise{from{opacity:0;transform:translateY(35px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes glow{50%{text-shadow:0 0 40px rgba(255,77,121,.95)}}
-
-/* شاشة الباسورد */
-#login-screen{position:fixed;inset:0;background:radial-gradient(ellipse at 20% 20%,rgba(116,24,59,.42),transparent 45%),radial-gradient(ellipse at 80% 80%,rgba(48,28,78,.35),transparent 48%),rgba(5,5,9,.97);backdrop-filter:blur(14px);display:none;flex-direction:column;justify-content:center;align-items:center;z-index:1000;padding:20px;opacity:1;transition:opacity .8s ease,visibility .8s ease}
-#login-screen::before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(255,42,95,.12);filter:blur(65px);animation:floatGlow 6s ease-in-out infinite alternate}
-@keyframes floatGlow{to{transform:translate(70px,-35px) scale(1.35)}}
-.login-box{position:relative;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.18);box-shadow:0 0 45px rgba(255,42,95,.24),inset 0 0 25px rgba(255,255,255,.025);padding:40px 30px;border-radius:24px;text-align:center;max-width:380px;width:100%;animation:popIn .8s ease both}
-.login-box h2{font-size:1.7rem;margin-bottom:10px;color:#ff4d79;text-shadow:0 0 15px rgba(255,77,121,.45)}
-.login-box p{font-size:.95rem;color:#d6d6d6;margin-bottom:25px}
-.login-box input{width:100%;padding:14px;border-radius:12px;border:1px solid rgba(255,77,121,.5);background:rgba(0,0,0,.65);color:#fff;font-size:1.2rem;text-align:center;outline:none;margin-bottom:15px;letter-spacing:2px;transition:.3s}
-.login-box input:focus{border-color:#ff2a5f;box-shadow:0 0 15px rgba(255,42,95,.5)}
-.btn-glow{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(45deg,#ff1e56,#ff4d79);color:white;font-size:1.1rem;font-weight:700;cursor:pointer;box-shadow:0 5px 20px rgba(255,30,86,.5);transition:transform .2s,box-shadow .2s}
-.btn-glow:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,30,86,.8)}
-#error-msg{color:#ff5c5c;font-size:.9rem;margin-top:12px;display:none}
-
-/* المحتوى الرئيسي - مع الحفاظ على نصوصه */
-#main-content{display:none;position:relative;z-index:2;max-width:850px;margin:0 auto;padding:40px 20px 80px;text-align:center;animation:fadeIn 1.4s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-.sound-control{position:fixed;top:20px;right:20px;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.35);color:#fff;padding:8px 15px;border-radius:50px;cursor:pointer;z-index:100;font-size:.85rem;backdrop-filter:blur(8px);display:flex;align-items:center;gap:6px}
-.header-title{font-size:2.5rem;font-weight:900;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.9);margin-bottom:10px;margin-top:20px}
-.header-subtitle{font-size:1.1rem;color:#e8e8e8;margin-bottom:35px;text-shadow:0 2px 10px rgba(0,0,0,.9)}
-.counter-section{background:rgba(15,15,18,.68);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:25px 15px;margin-bottom:45px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
-.counter-title{font-size:1.2rem;color:#ff85a2;margin-bottom:20px;font-weight:700}
-.timer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.time-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:15px;padding:15px 5px}
-.time-box span{display:block;font-size:1.8rem;font-weight:900;color:#fff;text-shadow:0 0 12px rgba(255,77,121,.6)}
-.time-box small{font-size:.85rem;color:#d4d4d4}
-.gallery-title{font-size:1.6rem;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.9);margin-bottom:25px;font-weight:700}
-.gallery-stage{position:relative;max-width:560px;margin:0 auto 50px;padding:15px;background:rgba(15,15,18,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.gallery-slide{display:none;animation:photoIn .55s ease}
-.gallery-slide.active{display:block}
-.gallery-slide img{width:100%;height:clamp(260px,58vw,430px);object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.12);display:block}
-.photo-caption{font-size:1.05rem;color:#fff0f3;font-weight:600;line-height:1.6;padding:14px 5px 5px}
-.gallery-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
-.gallery-nav button{border:1px solid rgba(255,130,165,.55);background:rgba(255,77,121,.15);color:white;border-radius:50px;padding:9px 18px;cursor:pointer;font-weight:700}
-.gallery-nav button:hover{background:rgba(255,77,121,.4)}
-#slide-count{color:#ffd0dc;font-size:.9rem}
-@keyframes photoIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
-.secret-section{margin-top:30px}
-#reveal-btn{max-width:260px;font-size:1.2rem;padding:16px 30px;border-radius:50px;animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,30,86,.7)}70%{box-shadow:0 0 0 18px rgba(255,30,86,0)}100%{box-shadow:0 0 0 0 rgba(255,30,86,0)}}
-
-/* الظرف والرسالة */
-#envelope-wrap{display:none;margin:30px auto 0;max-width:330px;cursor:pointer;perspective:900px}
-.envelope{height:190px;position:relative;background:linear-gradient(145deg,#ff9bb5,#d93669);border-radius:8px;box-shadow:0 15px 35px rgba(0,0,0,.45);overflow:visible}
-.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(35deg,transparent 49%,rgba(255,255,255,.24) 50%,transparent 51%),linear-gradient(-35deg,transparent 49%,rgba(120,0,35,.18) 50%,transparent 51%);z-index:2}
-.envelope-flap{position:absolute;top:0;left:0;width:0;height:0;border-left:165px solid transparent;border-right:165px solid transparent;border-top:115px solid #ffbfd0;transform-origin:top;transition:transform .9s ease;z-index:4;filter:drop-shadow(0 3px 3px rgba(0,0,0,.15))}
-.envelope-heart{position:absolute;z-index:5;left:50%;top:58%;transform:translate(-50%,-50%);font-size:2.2rem}
-.envelope-hint{color:#ffd6e0;margin-top:18px;font-size:.95rem}
-#envelope-wrap.open .envelope-flap{transform:rotateX(180deg);z-index:1}
-#envelope-wrap.open .envelope-heart{opacity:0;transition:.3s}
-#love-letter{display:none;margin-top:30px;background:rgba(12,12,15,.88);backdrop-filter:blur(10px);border:1px solid rgba(255,77,121,.55);border-radius:24px;padding:35px 25px;box-shadow:0 0 40px rgba(0,0,0,.8);text-align:right;line-height:2;font-size:1.15rem;color:#fff0f3;animation:popIn .8s cubic-bezier(.175,.885,.32,1.275)}
-@keyframes popIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
-.signature{margin-top:25px;text-align:left;font-weight:900;font-size:1.3rem;color:#ff4d79}
-#final-btn{display:none;max-width:280px;margin:25px auto 0;padding:14px 25px;border:1px solid #ff9ab5;border-radius:50px;background:linear-gradient(45deg,#8e173e,#ff4d79);color:white;font-size:1.05rem;font-weight:700;cursor:pointer;box-shadow:0 0 25px rgba(255,42,95,.35)}
-#final-screen{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;text-align:center;padding:25px;background:radial-gradient(circle at center,#4b1028,#10060d 55%,#020204);opacity:0;transition:opacity 1s ease}
-#final-screen.show{opacity:1}
-.final-card{max-width:600px;animation:introRise 1.2s ease both}
-.final-heart{font-size:clamp(4rem,16vw,7rem);filter:drop-shadow(0 0 25px #ff4d79);animation:heartbeat 1.5s infinite}
-.final-message{font-size:clamp(1.7rem,6vw,3rem);font-weight:900;color:#fff;text-shadow:0 0 25px rgba(255,77,121,.8);margin:15px 0}
-.final-small{color:#f6dce5;font-size:1rem}
-@keyframes heartbeat{50%{transform:scale(1.14)}}
-@media(max-width:500px){.header-title{font-size:2rem}.time-box span{font-size:1.4rem}.timer-grid{gap:7px}.time-box{padding:12px 3px}.photo-caption{font-size:1rem}.login-box{padding:34px 22px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-
-/* عالم الهدايا اليومي */
-.gifts-world{position:relative;margin:-12px auto 48px;padding:28px 18px 24px;border:1px solid rgba(255,167,199,.28);border-radius:30px;background:linear-gradient(145deg,rgba(30,12,31,.88),rgba(10,10,20,.86) 55%,rgba(35,12,34,.88));box-shadow:0 18px 55px rgba(0,0,0,.42),0 0 45px rgba(255,65,130,.12);overflow:hidden}
-.gifts-world:before,.gifts-world:after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(2px)}
-.gifts-world:before{width:190px;height:190px;top:-110px;right:-60px;background:rgba(255,74,143,.19)}
-.gifts-world:after{width:220px;height:220px;bottom:-150px;left:-70px;background:rgba(126,91,255,.17)}
-.gifts-heading{position:relative;z-index:1;margin-bottom:8px;font-size:clamp(1.55rem,5vw,2.1rem);font-weight:900;color:#fff0f6;text-shadow:0 0 24px rgba(255,102,163,.45)}
-.gifts-subheading{position:relative;z-index:1;color:#d9c5d5;font-size:.93rem;margin-bottom:24px}
-.gift-cards{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.gift-card{position:relative;min-height:180px;padding:19px 12px 16px;border:1px solid rgba(255,255,255,.15);border-radius:22px;background:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.035));color:#fff;text-align:center;cursor:pointer;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s;backdrop-filter:blur(12px)}
-.gift-card:before{content:"";position:absolute;inset:-80% 35% auto;height:160%;width:30%;transform:rotate(35deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);transition:transform .6s}
-.gift-card:hover{transform:translateY(-7px);border-color:rgba(255,154,190,.65);box-shadow:0 12px 32px rgba(255,65,130,.17)}
-.gift-card:hover:before{transform:translateX(170px) rotate(35deg)}
-.gift-icon{display:block;font-size:2.55rem;margin-bottom:10px;filter:drop-shadow(0 0 12px rgba(255,125,180,.5));animation:giftFloat 3s ease-in-out infinite}
-.gift-card:nth-child(2) .gift-icon{animation-delay:.5s}.gift-card:nth-child(3) .gift-icon{animation-delay:1s}
-.gift-name{display:block;font-weight:900;font-size:1rem;margin-bottom:5px}
-.gift-desc{display:block;color:#d9cbd7;font-size:.78rem;line-height:1.6}
-.gift-tag{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:50px;background:rgba(255,105,160,.14);border:1px solid rgba(255,155,190,.24);font-size:.7rem;color:#ffc4d9}
-@keyframes giftFloat{50%{transform:translateY(-6px) rotate(3deg)}}
-.gift-modal{position:fixed;inset:0;z-index:4000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(3,2,9,.82);backdrop-filter:blur(13px);opacity:0;transition:opacity .35s}
-.gift-modal.show{display:flex;opacity:1}
-.gift-panel{position:relative;width:min(100%,560px);max-height:90vh;overflow:auto;padding:26px 20px 24px;border:1px solid rgba(255,157,196,.34);border-radius:26px;background:radial-gradient(circle at 50% 0,rgba(116,34,86,.42),transparent 48%),linear-gradient(145deg,#17101e,#090910);box-shadow:0 20px 70px rgba(0,0,0,.65),0 0 35px rgba(255,65,130,.13);text-align:center;animation:popIn .45s ease both}
-.gift-close{position:absolute;top:12px;left:14px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:white;font-size:1.2rem;cursor:pointer}
-.gift-panel h3{font-size:1.45rem;color:#ffd5e4;margin:8px 35px 8px}
-.gift-panel p{color:#e2d4df;line-height:1.8}
-.scratch-wrap{position:relative;width:min(100%,390px);height:210px;margin:20px auto 10px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,167,199,.45);background:linear-gradient(135deg,#32142d,#17142d 55%,#442044);touch-action:none}
-.scratch-reveal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:15px;color:#fff;text-align:center}
-.scratch-reveal strong{font-size:1.25rem;color:#ffd4e4}
-.scratch-reveal video{width:100%;max-height:180px;border-radius:12px;background:#000;margin-top:8px}
-#scratch-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
-.scratch-tip{font-size:.83rem!important;color:#cdbdcc!important}
-.coupon-ticket{position:relative;margin:20px auto 5px;padding:24px 18px;max-width:390px;border:1px dashed rgba(255,197,221,.7);border-radius:18px;background:linear-gradient(120deg,rgba(255,77,137,.18),rgba(138,96,255,.13));box-shadow:inset 0 0 25px rgba(255,255,255,.035)}
-.coupon-ticket:before,.coupon-ticket:after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:#100b17;transform:translateY(-50%)}
-.coupon-ticket:before{right:-12px}.coupon-ticket:after{left:-12px}
-.coupon-label{font-size:.76rem;letter-spacing:2px;color:#ffb9d0}
-.coupon-main{font-size:1.5rem;font-weight:900;color:#fff;margin:8px 0}
-.coupon-note{font-size:.9rem;color:#e5cfdd}
-.star-scene{position:relative;height:280px;margin:18px auto 12px;border-radius:20px;overflow:hidden;border:1px solid rgba(177,155,255,.25);background:radial-gradient(ellipse at 50% 100%,#32134a 0%,#100d29 48%,#050611 100%)}
-.star-scene:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 25%,rgba(255,255,255,.12) 0 1px,transparent 2px),radial-gradient(circle at 75% 65%,rgba(255,255,255,.14) 0 1px,transparent 2px);background-size:75px 75px,105px 105px;animation:starDrift 18s linear infinite}
-@keyframes starDrift{to{background-position:75px 75px,-105px -105px}}
-.star-point{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff7ff;box-shadow:0 0 8px 3px #d9b9ff,0 0 20px 6px rgba(190,139,255,.45);animation:twinkle 1.8s ease-in-out infinite alternate}
-.star-point:nth-child(2n){animation-delay:.7s}.star-point:nth-child(3n){animation-delay:1.1s}
-@keyframes twinkle{from{opacity:.35;transform:scale(.7)}to{opacity:1;transform:scale(1.45)}}
-.star-message{display:none;margin:14px auto 0;max-width:420px;padding:18px;border-radius:18px;border:1px solid rgba(196,160,255,.28);background:rgba(116,75,170,.13);color:#f5eaff;font-size:1.05rem;line-height:2;animation:popIn .65s ease both}
-.star-message.show{display:block}
-.gift-action{margin-top:16px;border:1px solid rgba(255,175,205,.55);border-radius:50px;padding:11px 24px;background:linear-gradient(110deg,#9d285d,#6c3ca5);color:white;font-weight:800;cursor:pointer;box-shadow:0 0 24px rgba(190,85,170,.22)}
-@media(max-width:620px){.gift-cards{grid-template-columns:1fr;gap:10px}.gift-card{min-height:0;display:grid;grid-template-columns:65px 1fr;grid-template-rows:auto auto;column-gap:12px;text-align:right;align-items:center;padding:13px 15px}.gift-icon{grid-row:1/3;font-size:2.2rem;margin:0}.gift-name{align-self:end}.gift-desc{align-self:start}.gift-tag{grid-column:2;justify-self:start;margin-top:5px}.gifts-world{padding:24px 14px}.star-scene{height:245px}}
-
+*{box-sizing:border-box;font-family:Cairo,sans-serif}body{margin:0;background:#08060d;color:white;min-height:100vh;overflow-x:hidden}
+#bg-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:brightness(.42)}
+body:after{content:"";position:fixed;inset:0;background:#05030a66;z-index:-1;pointer-events:none}
+button{cursor:pointer;color:white;font-weight:700;border:1px solid #ff9ab5;background:linear-gradient(120deg,#9d183f,#ff4d79);border-radius:30px;padding:12px 22px}
+#intro-screen,#login-screen,#final-screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;background:radial-gradient(ellipse,#35101f,#08060d 70%);z-index:20}
+#login-screen,#final-screen{display:none}.intro-content,.login-box,.final-card{max-width:560px}
+.intro-kicker{color:#ff9ab5;letter-spacing:4px}.intro-title{font-size:clamp(2.4rem,8vw,4.5rem);line-height:1.4}.intro-sub{color:#f2dce3}
+.login-box{background:#ffffff10;border:1px solid #ffffff30;border-radius:24px;padding:35px 25px;width:100%}
+.login-box h2{color:#ff7398}.login-box input{width:100%;padding:14px;margin:12px 0;border-radius:12px;background:#08060d;color:white;border:1px solid #ff7398;text-align:center;font-size:1.1rem}
+#error-msg{display:none;color:#ff7777}
+#main-content{display:none;position:relative;z-index:1;max-width:850px;margin:auto;padding:35px 18px 70px;text-align:center}
+.sound-control{position:fixed;top:12px;right:12px;z-index:10;background:#111b}
+.header-title{font-size:clamp(2rem,7vw,2.7rem);margin-top:35px}.header-subtitle{color:#f4dce5}
+.counter-section,.gallery-stage,.gifts-world{background:#100d17dc;border:1px solid #ffffff26;border-radius:22px;padding:22px;margin:25px auto 40px}
+.counter-title{color:#ff9ab5}.timer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.time-box{background:#ffffff10;border-radius:13px;padding:12px 3px}.time-box span{display:block;font-size:1.6rem;font-weight:900}.time-box small{color:#ddd}
+.gifts-heading{font-size:1.8rem;color:#ffe1eb}.gifts-subheading{color:#d9c5d5}.gift-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gift-card{min-height:160px;background:#ffffff10;border:1px solid #ffffff2b;border-radius:20px;padding:15px}.gift-icon{display:block;font-size:2.5rem}.gift-name,.gift-desc,.gift-tag{display:block}.gift-name{font-weight:900;margin:7px}.gift-desc{font-size:.8rem;color:#ddd}.gift-tag{font-size:.7rem;color:#ffc4d9;margin-top:9px}
+.gallery-title{margin-top:40px}.gallery-slide{display:none}.gallery-slide.active{display:block}.gallery-slide img{width:100%;height:clamp(260px,58vw,430px);object-fit:cover;border-radius:14px}.photo-caption{line-height:1.8}.gallery-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+#envelope-wrap{display:none;max-width:330px;margin:25px auto;cursor:pointer}.envelope{height:170px;background:linear-gradient(145deg,#ff9bb5,#d93669);border-radius:10px;position:relative}.envelope-flap{position:absolute;top:0;left:0;width:0;height:0;border-left:165px solid transparent;border-right:165px solid transparent;border-top:105px solid #ffbfd0;transform-origin:top;transition:.8s}.envelope-heart{position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);font-size:2.3rem}.open .envelope-flap{transform:rotateX(180deg)}.envelope-hint{color:#ffd6e0}
+#love-letter{display:none;text-align:right;line-height:2;background:#100d17ed;border:1px solid #ff7398;border-radius:22px;padding:25px;margin-top:25px}.signature{text-align:left;color:#ff7398;font-weight:900;margin-top:20px}
+#final-btn{display:none;margin:22px auto}#final-screen{z-index:60;opacity:0;transition:opacity .8s}#final-screen.show{opacity:1}.final-heart{font-size:6rem}.final-message{font-size:2rem;font-weight:900}
+.gift-modal{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:16px;background:#030209dd;backdrop-filter:blur(10px)}.gift-modal.show{display:flex}.gift-panel{position:relative;width:min(100%,550px);max-height:90vh;overflow:auto;background:linear-gradient(145deg,#211322,#090910);border:1px solid #ff9ab555;border-radius:25px;padding:25px 18px;text-align:center}.gift-close{position:absolute;top:10px;left:10px;padding:5px 13px;background:#ffffff15}
+.scratch-wrap{position:relative;width:min(100%,390px);height:210px;margin:18px auto;border-radius:18px;overflow:hidden;background:#17142d;touch-action:none}.scratch-reveal{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px}.scratch-reveal strong{color:#ffd4e4;font-size:1.25rem}.scratch-reveal video{width:100%;max-height:175px;background:black;border-radius:12px;margin-top:8px}#scratch-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.coupon-ticket{max-width:390px;margin:20px auto;padding:12px;border:1px dashed #ffc5dd;border-radius:18px}.coupon-image{display:block;width:100%;height:auto;max-height:65vh;object-fit:contain;border-radius:12px}
+.star-scene{position:relative;height:260px;background:radial-gradient(ellipse at bottom,#32134a,#050611);border-radius:18px;margin:18px auto}.star-point{position:absolute;width:7px;height:7px;border-radius:50%;background:white;box-shadow:0 0 15px 5px #c99cff;animation:twinkle 1.6s infinite alternate}@keyframes twinkle{to{opacity:.35;transform:scale(.6)}}
+.star-message{display:none;margin:14px auto;padding:16px;background:#754baa22;border-radius:15px}.star-message.show{display:block}
+@media(max-width:620px){.gift-cards{grid-template-columns:1fr}.gift-card{min-height:0;display:grid;grid-template-columns:55px 1fr;text-align:right;align-items:center}.gift-icon{grid-row:1/4}.gift-name,.gift-desc,.gift-tag{margin-right:8px}.timer-grid{gap:5px}.time-box span{font-size:1.3rem}}
 </style>
 </head>
 <body>
-<div class="video-bg-wrapper">
-    <video id="bg-video" loop playsinline preload="auto"><source src="video_1.mp4" type="video/mp4"></video>
-</div>
-<div class="video-overlay"></div>
-
-<!-- المقدمة السينمائية -->
-<div id="intro-screen">
-    <div class="intro-content">
-        <div class="intro-kicker">A LITTLE WORLD, JUST FOR YOU</div>
-        <h1 class="intro-title">حكاية صغيرة<br>لقلب غالي ❤️</h1>
-        <p class="intro-sub">كل الحكاية بتبدأ بضغطة واحدة...</p>
-        <button class="intro-btn" onclick="startExperience()">ابدأي الحكاية ✨</button>
-    </div>
-</div>
-
-<!-- شاشة الباسورد -->
-<div id="login-screen">
-    <div class="login-box">
-        <h2>مكاننا الخاص ❤️</h2>
-        <p>اكتبي الباسورد ينن عيوني</p>
-        <input type="text" id="password-input" placeholder="اكتبي الباسورد هنا..." autocomplete="off">
-        <button class="btn-glow" onclick="checkPassword()">دخول ✨</button>
-        <p id="error-msg">الباسورد غلط يا روحي.. جربي تاني ❤️</p>
-    </div>
-</div>
-
-<!-- المحتوى الرئيسي -->
+<video id="bg-video" loop playsinline preload="auto"><source src="video_1.mp4" type="video/mp4"></video>
+<div id="intro-screen"><div class="intro-content"><div class="intro-kicker">A LITTLE WORLD, JUST FOR YOU</div><h1 class="intro-title">حكاية صغيرة<br>لقلب غالي ❤️</h1><p class="intro-sub">كل الحكاية بتبدأ بضغطة واحدة...</p><button onclick="startExperience()">ابدأي الحكاية ✨</button></div></div>
+<div id="login-screen"><div class="login-box"><h2>مكاننا الخاص ❤️</h2><p>اكتبي الباسورد ينن عيوني</p><input id="password-input" placeholder="اكتبي الباسورد هنا..." autocomplete="off"><button onclick="checkPassword()">دخول ✨</button><p id="error-msg">الباسورد غلط يا روحي.. جربي تاني ❤️</p></div></div>
 <div id="main-content">
-    <button class="sound-control" onclick="toggleSound()" id="sound-btn">🔊 كتم الصوت</button>
-    <h1 class="header-title">بعشقك ي نبض قلبي ❤️</h1>
-    <p class="header-subtitle">كل لحظة معاكي هي أحلى حاجة حصلتلي في حياتي</p>
-
-    <div class="counter-section">
-        <div class="counter-title">3/12/2026 عداد علاقتنا انشاء الله مش هيقف غير لما ربنا يفتكرني ✨</div>
-        <div class="timer-grid">
-            <div class="time-box"><span id="days">0</span><small>يوم</small></div>
-            <div class="time-box"><span id="hours">0</span><small>ساعة</small></div>
-            <div class="time-box"><span id="minutes">0</span><small>دقيقة</small></div>
-            <div class="time-box"><span id="seconds">0</span><small>ثانية</small></div>
-        </div>
-    </div>
-
-
-    <!-- عالم الهدايا اليومي -->
-    <section class="gifts-world" aria-label="الهدايا اليومية">
-        <h2 class="gifts-heading">ركن الهدايا والمفاجآت ✨</h2>
-        <p class="gifts-subheading">كل يوم مخبّي حكاية صغيرة... افتحي وشوفي مفاجأتك ❤️</p>
-        <div class="gift-cards">
-            <button class="gift-card" type="button" onclick="openGift('scratch-modal')">
-                <span class="gift-icon">🎁</span>
-                <span class="gift-name">كارت الخدش</span>
-                <span class="gift-desc">هدية مستنياكي تحت الطبقة دي</span>
-                <span class="gift-tag">مفاجأة اليوم الأول</span>
-            </button>
-            <button class="gift-card" type="button" onclick="openGift('calendar-modal')">
-                <span class="gift-icon">📅</span>
-                <span class="gift-name">تقويم المفاجآت</span>
-                <span class="gift-desc">كل يوم وراه حاجة حلوة</span>
-                <span class="gift-tag">افتحي مفاجأتك</span>
-            </button>
-            <button class="gift-card" type="button" onclick="openGift('stars-modal')">
-                <span class="gift-icon">🌌</span>
-                <span class="gift-name">سماء النجوم</span>
-                <span class="gift-desc">نجوم مخبّية رسالة ليكي</span>
-                <span class="gift-tag">لمسة سحرية</span>
-            </button>
-        </div>
-    </section>
-
-    <h2 class="gallery-title">أجمل بنوته ف الكون 📸</h2>
-    <div class="gallery-stage">
-        <div class="gallery-slide active"><img src="1.jpg" alt="صورة 1"><p class="photo-caption">أحلى صدفة في عمري كله ❤️</p></div>
-        <div class="gallery-slide"><img src="2.jpg" alt="صورة 2"><p class="photo-caption">معاكي إنتي بس الدنيا بتضحكلي ✨</p></div>
-        <div class="gallery-slide"><img src="3.jpg" alt="صورة 3"><p class="photo-caption">ربنا يديمك نعمة في حياتي يا شوشتي 💍</p></div>
-        <div class="gallery-slide"><img src="4.jpg" alt="صورة 4"><p class="photo-caption">أنتي المكان اللي قلبي بيرتاح فيه 🏡💗</p></div>
-        <div class="gallery-nav">
-            <button type="button" onclick="changeSlide(-1)">❮ السابقة</button>
-            <span id="slide-count">1 / 4</span>
-            <button type="button" onclick="changeSlide(1)">التالية ❯</button>
-        </div>
-    </div>
-
-    <div class="secret-section">
-        <button id="reveal-btn" class="btn-glow" onclick="showEnvelope()">اضغطي هنا 💌</button>
-        <div id="envelope-wrap" onclick="openEnvelope()">
-            <div class="envelope"><div class="envelope-flap"></div><div class="envelope-heart">❤️</div></div>
-            <p class="envelope-hint">اضغطي على الظرف عشان تفتحي الرسالة 💌</p>
-        </div>
-        <div id="love-letter">
-            <p>
-                إنتي مش بس حبيبتي، إنتي صاحبتي وأختي وبنتي وكل دنيتي ضحكتك لوحدها كفيلة تنسيني أي تعب أو ضغط في يومي وعينيكي فيها سحر بيخطفني كل مرة ببصلك فيها كأني بشوفك لأول مرة ربنا يخليكي ليا وميحرمنيش من طيبة قلبك ولا من وجودك في حياتي أبدا
-                <br><br>
-                بوعدك ي روح قلبي إني هفضل جنبك في الحلوة قبل المرة وهفضل سندك وضهرك في أي وقت تحتاجيني فيه كل يوم بيعدي وإحنا سوا حبي ليكي بيكبر أكتر وأكتر بحبك أوي يا أغلى حاجة في حياتي
-            </p>
-            <div class="signature">— من بابا كيتي  ❤️</div>
-        </div>
-        <button id="final-btn" onclick="showFinal()">وفيه مفاجأة أخيرة ليكي... ✨</button>
-    </div>
+<button class="sound-control" id="sound-btn" onclick="toggleSound()">🔊 كتم الصوت</button>
+<h1 class="header-title">بعشقك ي نبض قلبي ❤️</h1><p class="header-subtitle">كل لحظة معاكي هي أحلى حاجة حصلتلي في حياتي</p>
+<div class="counter-section"><div class="counter-title">3/12/2026 عداد علاقتنا انشاء الله مش هيقف غير لما ربنا يفتكرني ✨</div><div class="timer-grid"><div class="time-box"><span id="days">0</span><small>يوم</small></div><div class="time-box"><span id="hours">0</span><small>ساعة</small></div><div class="time-box"><span id="minutes">0</span><small>دقيقة</small></div><div class="time-box"><span id="seconds">0</span><small>ثانية</small></div></div></div>
+<section class="gifts-world"><h2 class="gifts-heading">ركن الهدايا والمفاجآت ✨</h2><p class="gifts-subheading">كل يوم مخبّي حكاية صغيرة... افتحي وشوفي مفاجأتك ❤️</p><div class="gift-cards">
+<button class="gift-card" onclick="openGift('scratch-modal')"><span class="gift-icon">🎁</span><span class="gift-name">كارت الخدش</span><span class="gift-desc">هدية مستنياكي تحت الطبقة دي</span><span class="gift-tag">مفاجأة اليوم الأول</span></button>
+<button class="gift-card" onclick="openGift('calendar-modal')"><span class="gift-icon">📅</span><span class="gift-name">تقويم المفاجآت</span><span class="gift-desc">كل يوم وراه حاجة حلوة</span><span class="gift-tag">افتحي مفاجأتك</span></button>
+<button class="gift-card" onclick="openGift('stars-modal')"><span class="gift-icon">🌌</span><span class="gift-name">سماء النجوم</span><span class="gift-desc">نجوم مخبّية رسالة ليكي</span><span class="gift-tag">لمسة سحرية</span></button>
+</div></section>
+<h2 class="gallery-title">أجمل بنوته ف الكون 📸</h2><div class="gallery-stage">
+<div class="gallery-slide active"><img src="1.jpg" alt="صورة 1"><p class="photo-caption">أحلى صدفة في عمري كله ❤️</p></div>
+<div class="gallery-slide"><img src="2.jpg" alt="صورة 2"><p class="photo-caption">معاكي إنتي بس الدنيا بتضحكلي ✨</p></div>
+<div class="gallery-slide"><img src="3.jpg" alt="صورة 3"><p class="photo-caption">ربنا يديمك نعمة في حياتي يا شوشتي 💍</p></div>
+<div class="gallery-slide"><img src="4.jpg" alt="صورة 4"><p class="photo-caption">أنتي المكان اللي قلبي بيرتاح فيه 🏡💗</p></div>
+<div class="gallery-nav"><button onclick="changeSlide(-1)">❮ السابقة</button><span id="slide-count">1 / 4</span><button onclick="changeSlide(1)">التالية ❯</button></div></div>
+<div class="secret-section"><button id="reveal-btn" onclick="showEnvelope()">اضغطي هنا 💌</button><div id="envelope-wrap" onclick="openEnvelope()"><div class="envelope"><div class="envelope-flap"></div><div class="envelope-heart">❤️</div></div><p class="envelope-hint">اضغطي على الظرف عشان تفتحي الرسالة 💌</p></div>
+<div id="love-letter"><p>إنتي مش بس حبيبتي، إنتي صاحبتي وأختي وبنتي وكل دنيتي ضحكتك لوحدها كفيلة تنسيني أي تعب أو ضغط في يومي وعينيكي فيها سحر بيخطفني كل مرة ببصلك فيها كأني بشوفك لأول مرة ربنا يخليكي ليا وميحرمنيش من طيبة قلبك ولا من وجودك في حياتي أبدا<br><br>بوعدك ي روح قلبي إني هفضل جنبك في الحلوة قبل المرة وهفضل سندك وضهرك في أي وقت تحتاجيني فيه كل يوم بيعدي وإحنا سوا حبي ليكي بيكبر أكتر وأكتر بحبك أوي يا أغلى حاجة في حياتي</p><div class="signature">— من بابا كيتي  ❤️</div></div><button id="final-btn" onclick="showFinal()">وفيه مفاجأة أخيرة ليكي... ✨</button></div>
 </div>
-
-
-<!-- نوافذ الهدايا -->
-<div class="gift-modal" id="scratch-modal" role="dialog" aria-modal="true" aria-label="كارت الخدش">
-    <div class="gift-panel">
-        <button class="gift-close" type="button" onclick="closeGift('scratch-modal')" aria-label="إغلاق">×</button>
-        <h3>كارتك الأول مستنيكي 🎁</h3>
-        <p>اكشطي الطبقة اللامعة واكتشفي المفاجأة</p>
-        <div class="scratch-wrap" id="scratch-wrap">
-            <div class="scratch-reveal">
-                <strong>أول يوم لينا ❤️</strong>
-                <span>فيديو لينا سوا</span>
-                <video id="gift-video" controls playsinline preload="metadata">
-                    <source src="gift-video.mp4" type="video/mp4">
-                </video>
-            </div>
-            <canvas id="scratch-canvas"></canvas>
-        </div>
-        <p class="scratch-tip">مرري صباعك على الكارت لحد ما تظهر الهدية ✨</p>
-    </div>
-</div>
-
-<div class="gift-modal" id="calendar-modal" role="dialog" aria-modal="true" aria-label="تقويم المفاجآت">
-    <div class="gift-panel">
-        <button class="gift-close" type="button" onclick="closeGift('calendar-modal')" aria-label="إغلاق">×</button>
-        <h3>تقويم المفاجآت 📅</h3>
-        <p>كل يوم هنفتح صفحة جديدة من حكايتنا</p>
-        <div class="coupon-ticket">
-            <div class="coupon-label">YOUR SPECIAL COUPON</div>
-            <div class="coupon-main">قسيمتك الخاصة 💗</div>
-            <div class="coupon-note">هنا هتلاقي القسيمة اللي مستنياكي</div>
-        </div>
-        <p class="scratch-tip">القسيمة دي مكانها محفوظ، ونضيف تفاصيلها لما تبعتهالي</p>
-    </div>
-</div>
-
-<div class="gift-modal" id="stars-modal" role="dialog" aria-modal="true" aria-label="سماء النجوم">
-    <div class="gift-panel">
-        <button class="gift-close" type="button" onclick="closeGift('stars-modal')" aria-label="إغلاق">×</button>
-        <h3>سماء النجوم ✨</h3>
-        <p>اختاري نجمة من السما عشان تكتشفي الرسالة</p>
-        <div class="star-scene" id="star-scene" aria-label="سماء مليئة بالنجوم"></div>
-        <button class="gift-action" type="button" onclick="revealStarMessage()">اختاري نجمة ⭐</button>
-        <div class="star-message" id="star-message">لو بتحبيني بجد اعمليلي حاجة تثبتلي ❤️</div>
-    </div>
-</div>
-
-<!-- المفاجأة الأخيرة -->
-<div id="final-screen">
-    <div class="final-card">
-        <div class="final-heart">❤️</div>
-        <div class="final-message">إنتي أجمل حكاية في حياتي</div>
-        <p class="final-small">ربنا يديم ضحكتك ونورك في الدنيا ❤️</p>
-    </div>
-</div>
-
+<div class="gift-modal" id="scratch-modal"><div class="gift-panel"><button class="gift-close" onclick="closeGift('scratch-modal')">×</button><h3>كارتك الأول مستنيكي 🎁</h3><p>اكشطي الطبقة اللامعة واكتشفي المفاجأة</p><div class="scratch-wrap" id="scratch-wrap"><div class="scratch-reveal"><strong>أول يوم لينا ❤️</strong><span>فيديو لينا سوا</span><video id="gift-video" controls playsinline preload="metadata"><source src="gift-video.mp4" type="video/mp4"></video></div><canvas id="scratch-canvas"></canvas></div><p>مرري صباعك على الكارت لحد ما تظهر الهدية ✨</p></div></div>
+<div class="gift-modal" id="calendar-modal"><div class="gift-panel"><button class="gift-close" onclick="closeGift('calendar-modal')">×</button><h3>تقويم المفاجآت 📅</h3><p>كل يوم هنفتح صفحة جديدة من حكايتنا</p><div class="coupon-ticket"><img class="coupon-image" src="coupon.jpg" alt="قسيمتك الخاصة"></div></div></div>
+<div class="gift-modal" id="stars-modal"><div class="gift-panel"><button class="gift-close" onclick="closeGift('stars-modal')">×</button><h3>سماء النجوم ✨</h3><p>اختاري نجمة من السما عشان تكتشفي الرسالة</p><div class="star-scene" id="star-scene"></div><button onclick="revealStarMessage()">اختاري نجمة ⭐</button><div class="star-message" id="star-message">وعد مني اعملك كل حاجه انتى عيزاها ف الدنيا عشان اثبتلك حبي اى ان كانت ❤️</div></div></div>
+<div id="final-screen"><div class="final-card"><div class="final-heart">❤️</div><div class="final-message">إنتي أجمل حكاية في حياتي</div><p>ربنا يديم ضحكتك ونورك في الدنيا ❤️</p></div></div>
 <script>
-const bgVideo = document.getElementById('bg-video');
-let isMuted = false;
-let currentSlide = 0;
-const slides = document.querySelectorAll('.gallery-slide');
-
-function startExperience(){
-    const intro = document.getElementById('intro-screen');
-    intro.style.opacity = '0';
-    intro.style.visibility = 'hidden';
-    setTimeout(()=>{
-        intro.style.display = 'none';
-        document.getElementById('login-screen').style.display = 'flex';
-    },900);
-}
-
-function checkPassword(){
-    const input = document.getElementById('password-input').value.trim();
-    const errorMsg = document.getElementById('error-msg');
-    if(input === '22/8' || input === '22-8' || input === '2208' || input === '22/08'){
-        const login = document.getElementById('login-screen');
-        login.style.opacity = '0';
-        setTimeout(()=>{
-            login.style.display = 'none';
-            document.getElementById('main-content').style.display = 'block';
-        },800);
-        bgVideo.muted = false;
-        bgVideo.volume = 1;
-        bgVideo.play().then(()=>{
-            isMuted = false;
-            document.getElementById('sound-btn').innerText = '🔊 كتم الصوت';
-        }).catch(()=>{
-            bgVideo.muted = true;
-            bgVideo.play().catch(()=>{});
-            isMuted = true;
-            document.getElementById('sound-btn').innerText = '🔇 تشغيل الصوت';
-        });
-    }else{
-        errorMsg.style.display = 'block';
-    }
-}
-document.getElementById('password-input').addEventListener('keypress',e=>{
-    if(e.key === 'Enter') checkPassword();
-});
-
-function toggleSound(){
-    const btn = document.getElementById('sound-btn');
-    if(isMuted){
-        bgVideo.muted = false;
-        bgVideo.volume = 1;
-        bgVideo.play().then(()=>{
-            btn.innerText = '🔊 كتم الصوت';
-            isMuted = false;
-        }).catch(()=>{
-            bgVideo.muted = true;
-            btn.innerText = '🔇 تشغيل الصوت';
-            isMuted = true;
-        });
-    }else{
-        bgVideo.muted = true;
-        btn.innerText = '🔇 تشغيل الصوت';
-        isMuted = true;
-    }
-}
-
-const startDate = new Date('2026-12-03T00:00:00').getTime();
-function updateCounter(){
-    const diff = new Date().getTime() - startDate;
-    if(diff > 0){
-        document.getElementById('days').innerText = Math.floor(diff/(1000*60*60*24));
-        document.getElementById('hours').innerText = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
-        document.getElementById('minutes').innerText = Math.floor((diff%(1000*60*60))/(1000*60));
-        document.getElementById('seconds').innerText = Math.floor((diff%(1000*60))/1000);
-    }
-}
-setInterval(updateCounter,1000);
-updateCounter();
-
-function changeSlide(direction){
-    slides[currentSlide].classList.remove('active');
-    currentSlide = (currentSlide + direction + slides.length) % slides.length;
-    slides[currentSlide].classList.add('active');
-    document.getElementById('slide-count').innerText = (currentSlide+1) + ' / ' + slides.length;
-}
-
-function showEnvelope(){
-    document.getElementById('reveal-btn').style.display = 'none';
-    document.getElementById('envelope-wrap').style.display = 'block';
-    document.getElementById('envelope-wrap').scrollIntoView({behavior:'smooth',block:'center'});
-}
-function openEnvelope(){
-    const wrap = document.getElementById('envelope-wrap');
-    if(wrap.classList.contains('open')) return;
-    wrap.classList.add('open');
-    setTimeout(()=>{
-        wrap.style.display = 'none';
-        document.getElementById('love-letter').style.display = 'block';
-        document.getElementById('final-btn').style.display = 'block';
-        document.getElementById('love-letter').scrollIntoView({behavior:'smooth',block:'center'});
-    },950);
-}
-function showFinal(){
-    const finalScreen = document.getElementById('final-screen');
-    finalScreen.style.display = 'flex';
-    requestAnimationFrame(()=>finalScreen.classList.add('show'));
-}
-
-// تفاعلات عالم الهدايا
-function openGift(id){
-    const modal = document.getElementById(id);
-    modal.style.display = 'flex';
-    requestAnimationFrame(()=>modal.classList.add('show'));
-    document.body.style.overflow = 'hidden';
-    if(id === 'scratch-modal') setupScratchCard();
-    if(id === 'stars-modal') setupStarScene();
-}
-function closeGift(id){
-    const modal = document.getElementById(id);
-    modal.classList.remove('show');
-    setTimeout(()=>{modal.style.display='none';},350);
-    document.body.style.overflow = '';
-    if(id === 'scratch-modal'){
-        const v = document.getElementById('gift-video');
-        if(v) v.pause();
-    }
-}
-document.querySelectorAll('.gift-modal').forEach(modal=>{
-    modal.addEventListener('click',e=>{
-        if(e.target === modal) closeGift(modal.id);
-    });
-});
-document.addEventListener('keydown',e=>{
-    if(e.key === 'Escape'){
-        document.querySelectorAll('.gift-modal.show').forEach(m=>closeGift(m.id));
-    }
-});
-
-let scratchReady = false;
-function setupScratchCard(){
-    if(scratchReady) return;
-    const canvas = document.getElementById('scratch-canvas');
-    const wrap = document.getElementById('scratch-wrap');
-    const ctx = canvas.getContext('2d');
-    const resize = ()=>{
-        const rect = wrap.getBoundingClientRect();
-        const dpr = Math.max(1,window.devicePixelRatio || 1);
-        canvas.width = Math.round(rect.width*dpr);
-        canvas.height = Math.round(rect.height*dpr);
-        ctx.setTransform(dpr,0,0,dpr,0,0);
-        const g = ctx.createLinearGradient(0,0,rect.width,rect.height);
-        g.addColorStop(0,'#f6b5d0');g.addColorStop(.45,'#a45a9c');g.addColorStop(1,'#49356f');
-        ctx.globalCompositeOperation='source-over';
-        ctx.fillStyle=g;ctx.fillRect(0,0,rect.width,rect.height);
-        ctx.fillStyle='rgba(255,255,255,.22)';
-        for(let i=0;i<18;i++){ctx.beginPath();ctx.arc((i*47)%rect.width,(i*71)%rect.height,1.5,0,Math.PI*2);ctx.fill();}
-        ctx.fillStyle='#fff';ctx.font='bold 19px Cairo';ctx.textAlign='center';ctx.fillText('اكشطي هنا ✨',rect.width/2,rect.height/2+7);
-    };
-    resize();
-    window.addEventListener('resize',resize);
-    let drawing=false, cleared=false;
-    const point=e=>{
-        const r=canvas.getBoundingClientRect();
-        return {x:e.clientX-r.left,y:e.clientY-r.top};
-    };
-    const scratch=e=>{
-        if(!drawing || cleared) return;
-        const p=point(e);
-        ctx.globalCompositeOperation='destination-out';
-        ctx.beginPath();ctx.arc(p.x,p.y,22,0,Math.PI*2);ctx.fill();
-    };
-    canvas.addEventListener('pointerdown',e=>{
-        drawing=true;canvas.setPointerCapture(e.pointerId);scratch(e);
-    });
-    canvas.addEventListener('pointermove',scratch);
-    const stop=()=>{drawing=false;checkScratch();};
-    canvas.addEventListener('pointerup',stop);
-    canvas.addEventListener('pointercancel',stop);
-    function checkScratch(){
-        const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
-        let transparent=0;
-        for(let i=3;i<pixels.length;i+=16) if(pixels[i]===0) transparent++;
-        if(transparent/(pixels.length/16)>.34){
-            cleared=true;canvas.style.transition='opacity .55s';canvas.style.opacity='0';
-            setTimeout(()=>{canvas.style.display='none';},600);
-        }
-    }
-    scratchReady=true;
-}
-
-// تكوين نجوم متحركة عشوائية داخل مساحة المشهد
-let starsCreated=false;
-function setupStarScene(){
-    if(starsCreated) return;
-    const scene=document.getElementById('star-scene');
-    for(let i=0;i<38;i++){
-        const star=document.createElement('span');
-        star.className='star-point';
-        star.style.left=(5+Math.random()*90)+'%';
-        star.style.top=(7+Math.random()*84)+'%';
-        star.style.animationDelay=(Math.random()*2)+'s';
-        scene.appendChild(star);
-    }
-    starsCreated=true;
-}
-function revealStarMessage(){
-    document.getElementById('star-message').classList.add('show');
-    document.getElementById('star-message').scrollIntoView({behavior:'smooth',block:'nearest'});
-}
-
-</script>
-</body>
-</html>
+const bgVideo=document.getElementById('bg-video'),giftVideo=document.getElementById('gift-video');
+let isMuted=false,currentSlide=0,scratchReady=false,starsCreated=false,bgWasPlayingBeforeGift=false;
+const slides=document.querySelectorAll('.gallery-slide');
+function startExperience(){const x=document.getElementById('intro-screen');x.style.display='none';document.getElementById('login-screen').style.display='flex';}
+function checkPassword(){const v=document.getElementById('password-input').value.trim();if(['22/8','22-8','2208','22/08'].includes(v)){document.getElementById('login-screen').style.display='none';document.getElementById('main-content').style.display='block';bgVideo.muted=false;bgVideo.play().then(()=>{isMuted=false;document.getElementById('sound-btn').innerText='🔊 كتم الصوت';}).catch(()=>{bgVideo.muted=true;bgVideo.play().catch(()=>{});isMuted=true;document.getElementById('sound-btn').innerText='🔇 تشغيل الصوت';});}else document.getElementById('error-msg').style.display='block';}
+document.getElementById('password-input').addEventListener('keydown',e=>{if(e.key==='Enter')checkPassword();});
+function toggleSound(){if(!giftVideo.paused)return;const b=document.getElementById('sound-btn');if(isMuted){bgVideo.muted=false;bgVideo.play().catch(()=>{});b.innerText='🔊 كتم الصوت';isMuted=false;}else{bgVideo.muted=true;b.innerText='🔇 تشغيل الصوت';isMuted=true;}}
+const startDate=new Date('2026-12-03T00:00:00').getTime();
+function updateCounter(){let d=Date.now()-startDate;if(d>0){days.innerText=Math.floor(d/86400000);hours.innerText=Math.floor(d%86400000/3600000);minutes.innerText=Math.floor(d%3600000/60000);seconds.innerText=Math.floor(d%60000/1000);}}
+setInterval(updateCounter,1000);updateCounter();
+function changeSlide(n){slides[currentSlide].classList.remove('active');currentSlide=(currentSlide+n+slides.length)%slides.length;slides[currentSlide].classList.add('active');document.getElementById('slide-count').innerText=(currentSlide+1)+' / '+slides.length;}
+function showEnvelope(){document.getElementById('reveal-btn').style.display='none';document.getElementById('envelope-wrap').style.display='block';document.getElementById('envelope-wrap').scrollIntoView({behavior:'smooth',block:'center'});}
+function openEnvelope(){let w=document.getElementById('envelope-wrap');if(w.classList.contains('open'))return;w.classList.add('open');setTimeout(()=>{w.style.display='none';document.getElementById('love-letter').style.display='block';document.getElementById('final-btn').style.display='block';},900);}
+function showFinal(){let f=document.getElementById('final-screen');f.style.display='flex';requestAnimationFrame(()=>f.classList.add('show'));}
+function pauseBackgroundForGift(){bgWasPlayingBeforeGift=!bgVideo.paused;if(bgWasPlayingBeforeGift)bgVideo.pause();}
+function resumeBackgroundAfterGift(){if(bgWasPlayingBeforeGift&&!isMuted)bgVideo.play().catch(()=>{});bgWasPlayingBeforeGift=false;}
+function openGift(id){document.getElementById(id).style.display='flex';requestAnimationFrame(()=>document.getElementById(id).classList.add('show'));document.body.style.overflow='hidden';if(id==='scratch-modal')setupScratchCard();if(id==='stars-modal')setupStarScene();}
+function closeGift(id){let m=document.getElementById(id);m.classList.remove('show');setTimeout(()=>m.style.display='none',250);document.body.style.overflow='';if(id==='scratch-modal'){giftVideo.pause();if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});resumeBackgroundAfterGift();}}
+document.querySelectorAll('.gift-modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeGift(m.id);}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.gift-modal.show').forEach(m=>closeGift(m.id));});
+function playGiftVideoFullscreen(){pauseBackgroundForGift();giftVideo.currentTime=0;let p=giftVideo.play();if(p&&p.catch)p.catch(()=>{});let fs=giftVideo.requestFullscreen||giftVideo.webkitEnterFullscreen||giftVideo.webkitRequestFullscreen;if(fs){try{let r=fs.call(giftVideo);if(r&&r.catch)r.catch(()=>{});}catch(e){}}}
+giftVideo.addEventListener('play',()=>{if(!bgVideo.paused)bgVideo.pause();});
+giftVideo.addEventListener('ended',()=>{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});resumeBackgroundAfterGift();});
+function setupScratchCard(){if(scratchReady)return;let c=document.getElementById('scratch-canvas'),w=document.getElementById('scratch-wrap'),ctx=c.getContext('2d');
+function resize(){let r=w.getBoundingClientRect(),d=Math.max(1,devicePixelRatio||1);c.width=r.width*d;c.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);let g=ctx.createLinearGradient(0,0,r.width,r.height);g.addColorStop(0,'#f6b5d0');g.addColorStop(.5,'#a45a9c');g.addColorStop(1,'#49356f');ctx.globalCompositeOperation='source-over';ctx.fillStyle=g;ctx.fillRect(0,0,r.width,r.height);ctx.fillStyle='#fff';ctx.font='bold 19px Cairo';ctx.textAlign='center';ctx.fillText('اكشطي هنا ✨',r.width/2,r.height/2+7);}
+resize();let drawing=false,cleared=false;function scratch(e){if(!drawing||cleared)return;let r=c.getBoundingClientRect();ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(e.clientX-r.left,e.clientY-r.top,22,0,Math.PI*2);ctx.fill();}
+c.addEventListener('pointerdown',e=>{if(cleared)return;drawing=true;c.setPointerCapture(e.pointerId);scratch(e);});c.addEventListener('pointermove',scratch);
+function stop(){if(!drawing)return;drawing=false;let p=ctx.getImageData(0,0,c.width,c.height).data,clear=0;for(let i=3;i<p.length;i+=16)if(p[i]===0)clear++;if(clear/(p.length/16)>.34&&!cleared){cleared=true;c.style.transition='opacity .5s';c.style.opacity='0';setTimeout(()=>{c.style.display='none';playGiftVideoFullscreen();},550);}}
+c.addEventListener('pointerup',stop);c.addEventListener('pointercancel',stop);scratchReady=true;}
+function setupStarScene(){if(starsCreated)return;let s=document.getElementById('star-scene');for(let i=0;i<38;i++){let x=document.createElement('span');x.className='star-point';x.style.left=(5+Math.random()*90)+'%';x.style.top=(7+Math.random()*84)+'%';x.style.animationDelay=Math.random()*2+'s';s.appendChild(x);}starsCreated=true;}
+function revealStarMessage(){document.getElementById('star-message').classList.add('show');}
+</script></body></html>
