@@ -89,6 +89,54 @@ body{background:#000;color:#fff;min-height:100vh;overflow-x:hidden;position:rela
 @keyframes heartbeat{50%{transform:scale(1.14)}}
 @media(max-width:500px){.header-title{font-size:2rem}.time-box span{font-size:1.4rem}.timer-grid{gap:7px}.time-box{padding:12px 3px}.photo-caption{font-size:1rem}.login-box{padding:34px 22px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* عالم الهدايا اليومي */
+.gifts-world{position:relative;margin:-12px auto 48px;padding:28px 18px 24px;border:1px solid rgba(255,167,199,.28);border-radius:30px;background:linear-gradient(145deg,rgba(30,12,31,.88),rgba(10,10,20,.86) 55%,rgba(35,12,34,.88));box-shadow:0 18px 55px rgba(0,0,0,.42),0 0 45px rgba(255,65,130,.12);overflow:hidden}
+.gifts-world:before,.gifts-world:after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(2px)}
+.gifts-world:before{width:190px;height:190px;top:-110px;right:-60px;background:rgba(255,74,143,.19)}
+.gifts-world:after{width:220px;height:220px;bottom:-150px;left:-70px;background:rgba(126,91,255,.17)}
+.gifts-heading{position:relative;z-index:1;margin-bottom:8px;font-size:clamp(1.55rem,5vw,2.1rem);font-weight:900;color:#fff0f6;text-shadow:0 0 24px rgba(255,102,163,.45)}
+.gifts-subheading{position:relative;z-index:1;color:#d9c5d5;font-size:.93rem;margin-bottom:24px}
+.gift-cards{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.gift-card{position:relative;min-height:180px;padding:19px 12px 16px;border:1px solid rgba(255,255,255,.15);border-radius:22px;background:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.035));color:#fff;text-align:center;cursor:pointer;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s;backdrop-filter:blur(12px)}
+.gift-card:before{content:"";position:absolute;inset:-80% 35% auto;height:160%;width:30%;transform:rotate(35deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);transition:transform .6s}
+.gift-card:hover{transform:translateY(-7px);border-color:rgba(255,154,190,.65);box-shadow:0 12px 32px rgba(255,65,130,.17)}
+.gift-card:hover:before{transform:translateX(170px) rotate(35deg)}
+.gift-icon{display:block;font-size:2.55rem;margin-bottom:10px;filter:drop-shadow(0 0 12px rgba(255,125,180,.5));animation:giftFloat 3s ease-in-out infinite}
+.gift-card:nth-child(2) .gift-icon{animation-delay:.5s}.gift-card:nth-child(3) .gift-icon{animation-delay:1s}
+.gift-name{display:block;font-weight:900;font-size:1rem;margin-bottom:5px}
+.gift-desc{display:block;color:#d9cbd7;font-size:.78rem;line-height:1.6}
+.gift-tag{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:50px;background:rgba(255,105,160,.14);border:1px solid rgba(255,155,190,.24);font-size:.7rem;color:#ffc4d9}
+@keyframes giftFloat{50%{transform:translateY(-6px) rotate(3deg)}}
+.gift-modal{position:fixed;inset:0;z-index:4000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(3,2,9,.82);backdrop-filter:blur(13px);opacity:0;transition:opacity .35s}
+.gift-modal.show{display:flex;opacity:1}
+.gift-panel{position:relative;width:min(100%,560px);max-height:90vh;overflow:auto;padding:26px 20px 24px;border:1px solid rgba(255,157,196,.34);border-radius:26px;background:radial-gradient(circle at 50% 0,rgba(116,34,86,.42),transparent 48%),linear-gradient(145deg,#17101e,#090910);box-shadow:0 20px 70px rgba(0,0,0,.65),0 0 35px rgba(255,65,130,.13);text-align:center;animation:popIn .45s ease both}
+.gift-close{position:absolute;top:12px;left:14px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:white;font-size:1.2rem;cursor:pointer}
+.gift-panel h3{font-size:1.45rem;color:#ffd5e4;margin:8px 35px 8px}
+.gift-panel p{color:#e2d4df;line-height:1.8}
+.scratch-wrap{position:relative;width:min(100%,390px);height:210px;margin:20px auto 10px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,167,199,.45);background:linear-gradient(135deg,#32142d,#17142d 55%,#442044);touch-action:none}
+.scratch-reveal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:15px;color:#fff;text-align:center}
+.scratch-reveal strong{font-size:1.25rem;color:#ffd4e4}
+.scratch-reveal video{width:100%;max-height:180px;border-radius:12px;background:#000;margin-top:8px}
+#scratch-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.scratch-tip{font-size:.83rem!important;color:#cdbdcc!important}
+.coupon-ticket{position:relative;margin:20px auto 5px;padding:24px 18px;max-width:390px;border:1px dashed rgba(255,197,221,.7);border-radius:18px;background:linear-gradient(120deg,rgba(255,77,137,.18),rgba(138,96,255,.13));box-shadow:inset 0 0 25px rgba(255,255,255,.035)}
+.coupon-ticket:before,.coupon-ticket:after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:#100b17;transform:translateY(-50%)}
+.coupon-ticket:before{right:-12px}.coupon-ticket:after{left:-12px}
+.coupon-label{font-size:.76rem;letter-spacing:2px;color:#ffb9d0}
+.coupon-main{font-size:1.5rem;font-weight:900;color:#fff;margin:8px 0}
+.coupon-note{font-size:.9rem;color:#e5cfdd}
+.star-scene{position:relative;height:280px;margin:18px auto 12px;border-radius:20px;overflow:hidden;border:1px solid rgba(177,155,255,.25);background:radial-gradient(ellipse at 50% 100%,#32134a 0%,#100d29 48%,#050611 100%)}
+.star-scene:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 25%,rgba(255,255,255,.12) 0 1px,transparent 2px),radial-gradient(circle at 75% 65%,rgba(255,255,255,.14) 0 1px,transparent 2px);background-size:75px 75px,105px 105px;animation:starDrift 18s linear infinite}
+@keyframes starDrift{to{background-position:75px 75px,-105px -105px}}
+.star-point{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff7ff;box-shadow:0 0 8px 3px #d9b9ff,0 0 20px 6px rgba(190,139,255,.45);animation:twinkle 1.8s ease-in-out infinite alternate}
+.star-point:nth-child(2n){animation-delay:.7s}.star-point:nth-child(3n){animation-delay:1.1s}
+@keyframes twinkle{from{opacity:.35;transform:scale(.7)}to{opacity:1;transform:scale(1.45)}}
+.star-message{display:none;margin:14px auto 0;max-width:420px;padding:18px;border-radius:18px;border:1px solid rgba(196,160,255,.28);background:rgba(116,75,170,.13);color:#f5eaff;font-size:1.05rem;line-height:2;animation:popIn .65s ease both}
+.star-message.show{display:block}
+.gift-action{margin-top:16px;border:1px solid rgba(255,175,205,.55);border-radius:50px;padding:11px 24px;background:linear-gradient(110deg,#9d285d,#6c3ca5);color:white;font-weight:800;cursor:pointer;box-shadow:0 0 24px rgba(190,85,170,.22)}
+@media(max-width:620px){.gift-cards{grid-template-columns:1fr;gap:10px}.gift-card{min-height:0;display:grid;grid-template-columns:65px 1fr;grid-template-rows:auto auto;column-gap:12px;text-align:right;align-items:center;padding:13px 15px}.gift-icon{grid-row:1/3;font-size:2.2rem;margin:0}.gift-name{align-self:end}.gift-desc{align-self:start}.gift-tag{grid-column:2;justify-self:start;margin-top:5px}.gifts-world{padding:24px 14px}.star-scene{height:245px}}
+
 </style>
 </head>
 <body>
@@ -134,6 +182,33 @@ body{background:#000;color:#fff;min-height:100vh;overflow-x:hidden;position:rela
         </div>
     </div>
 
+
+    <!-- عالم الهدايا اليومي -->
+    <section class="gifts-world" aria-label="الهدايا اليومية">
+        <h2 class="gifts-heading">ركن الهدايا والمفاجآت ✨</h2>
+        <p class="gifts-subheading">كل يوم مخبّي حكاية صغيرة... افتحي وشوفي مفاجأتك ❤️</p>
+        <div class="gift-cards">
+            <button class="gift-card" type="button" onclick="openGift('scratch-modal')">
+                <span class="gift-icon">🎁</span>
+                <span class="gift-name">كارت الخدش</span>
+                <span class="gift-desc">هدية مستنياكي تحت الطبقة دي</span>
+                <span class="gift-tag">مفاجأة اليوم الأول</span>
+            </button>
+            <button class="gift-card" type="button" onclick="openGift('calendar-modal')">
+                <span class="gift-icon">📅</span>
+                <span class="gift-name">تقويم المفاجآت</span>
+                <span class="gift-desc">كل يوم وراه حاجة حلوة</span>
+                <span class="gift-tag">افتحي مفاجأتك</span>
+            </button>
+            <button class="gift-card" type="button" onclick="openGift('stars-modal')">
+                <span class="gift-icon">🌌</span>
+                <span class="gift-name">سماء النجوم</span>
+                <span class="gift-desc">نجوم مخبّية رسالة ليكي</span>
+                <span class="gift-tag">لمسة سحرية</span>
+            </button>
+        </div>
+    </section>
+
     <h2 class="gallery-title">أجمل بنوته ف الكون 📸</h2>
     <div class="gallery-stage">
         <div class="gallery-slide active"><img src="1.jpg" alt="صورة 1"><p class="photo-caption">أحلى صدفة في عمري كله ❤️</p></div>
@@ -162,6 +237,52 @@ body{background:#000;color:#fff;min-height:100vh;overflow-x:hidden;position:rela
             <div class="signature">— من بابا كيتي  ❤️</div>
         </div>
         <button id="final-btn" onclick="showFinal()">وفيه مفاجأة أخيرة ليكي... ✨</button>
+    </div>
+</div>
+
+
+<!-- نوافذ الهدايا -->
+<div class="gift-modal" id="scratch-modal" role="dialog" aria-modal="true" aria-label="كارت الخدش">
+    <div class="gift-panel">
+        <button class="gift-close" type="button" onclick="closeGift('scratch-modal')" aria-label="إغلاق">×</button>
+        <h3>كارتك الأول مستنيكي 🎁</h3>
+        <p>اكشطي الطبقة اللامعة واكتشفي المفاجأة</p>
+        <div class="scratch-wrap" id="scratch-wrap">
+            <div class="scratch-reveal">
+                <strong>أول يوم لينا ❤️</strong>
+                <span>فيديو لينا سوا</span>
+                <video id="gift-video" controls playsinline preload="metadata">
+                    <source src="gift-video.mp4" type="video/mp4">
+                </video>
+            </div>
+            <canvas id="scratch-canvas"></canvas>
+        </div>
+        <p class="scratch-tip">مرري صباعك على الكارت لحد ما تظهر الهدية ✨</p>
+    </div>
+</div>
+
+<div class="gift-modal" id="calendar-modal" role="dialog" aria-modal="true" aria-label="تقويم المفاجآت">
+    <div class="gift-panel">
+        <button class="gift-close" type="button" onclick="closeGift('calendar-modal')" aria-label="إغلاق">×</button>
+        <h3>تقويم المفاجآت 📅</h3>
+        <p>كل يوم هنفتح صفحة جديدة من حكايتنا</p>
+        <div class="coupon-ticket">
+            <div class="coupon-label">YOUR SPECIAL COUPON</div>
+            <div class="coupon-main">قسيمتك الخاصة 💗</div>
+            <div class="coupon-note">هنا هتلاقي القسيمة اللي مستنياكي</div>
+        </div>
+        <p class="scratch-tip">القسيمة دي مكانها محفوظ، ونضيف تفاصيلها لما تبعتهالي</p>
+    </div>
+</div>
+
+<div class="gift-modal" id="stars-modal" role="dialog" aria-modal="true" aria-label="سماء النجوم">
+    <div class="gift-panel">
+        <button class="gift-close" type="button" onclick="closeGift('stars-modal')" aria-label="إغلاق">×</button>
+        <h3>سماء النجوم ✨</h3>
+        <p>اختاري نجمة من السما عشان تكتشفي الرسالة</p>
+        <div class="star-scene" id="star-scene" aria-label="سماء مليئة بالنجوم"></div>
+        <button class="gift-action" type="button" onclick="revealStarMessage()">اختاري نجمة ⭐</button>
+        <div class="star-message" id="star-message">لو بتحبيني بجد اعمليلي حاجة تثبتلي ❤️</div>
     </div>
 </div>
 
@@ -280,6 +401,109 @@ function showFinal(){
     finalScreen.style.display = 'flex';
     requestAnimationFrame(()=>finalScreen.classList.add('show'));
 }
+
+// تفاعلات عالم الهدايا
+function openGift(id){
+    const modal = document.getElementById(id);
+    modal.style.display = 'flex';
+    requestAnimationFrame(()=>modal.classList.add('show'));
+    document.body.style.overflow = 'hidden';
+    if(id === 'scratch-modal') setupScratchCard();
+    if(id === 'stars-modal') setupStarScene();
+}
+function closeGift(id){
+    const modal = document.getElementById(id);
+    modal.classList.remove('show');
+    setTimeout(()=>{modal.style.display='none';},350);
+    document.body.style.overflow = '';
+    if(id === 'scratch-modal'){
+        const v = document.getElementById('gift-video');
+        if(v) v.pause();
+    }
+}
+document.querySelectorAll('.gift-modal').forEach(modal=>{
+    modal.addEventListener('click',e=>{
+        if(e.target === modal) closeGift(modal.id);
+    });
+});
+document.addEventListener('keydown',e=>{
+    if(e.key === 'Escape'){
+        document.querySelectorAll('.gift-modal.show').forEach(m=>closeGift(m.id));
+    }
+});
+
+let scratchReady = false;
+function setupScratchCard(){
+    if(scratchReady) return;
+    const canvas = document.getElementById('scratch-canvas');
+    const wrap = document.getElementById('scratch-wrap');
+    const ctx = canvas.getContext('2d');
+    const resize = ()=>{
+        const rect = wrap.getBoundingClientRect();
+        const dpr = Math.max(1,window.devicePixelRatio || 1);
+        canvas.width = Math.round(rect.width*dpr);
+        canvas.height = Math.round(rect.height*dpr);
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+        const g = ctx.createLinearGradient(0,0,rect.width,rect.height);
+        g.addColorStop(0,'#f6b5d0');g.addColorStop(.45,'#a45a9c');g.addColorStop(1,'#49356f');
+        ctx.globalCompositeOperation='source-over';
+        ctx.fillStyle=g;ctx.fillRect(0,0,rect.width,rect.height);
+        ctx.fillStyle='rgba(255,255,255,.22)';
+        for(let i=0;i<18;i++){ctx.beginPath();ctx.arc((i*47)%rect.width,(i*71)%rect.height,1.5,0,Math.PI*2);ctx.fill();}
+        ctx.fillStyle='#fff';ctx.font='bold 19px Cairo';ctx.textAlign='center';ctx.fillText('اكشطي هنا ✨',rect.width/2,rect.height/2+7);
+    };
+    resize();
+    window.addEventListener('resize',resize);
+    let drawing=false, cleared=false;
+    const point=e=>{
+        const r=canvas.getBoundingClientRect();
+        return {x:e.clientX-r.left,y:e.clientY-r.top};
+    };
+    const scratch=e=>{
+        if(!drawing || cleared) return;
+        const p=point(e);
+        ctx.globalCompositeOperation='destination-out';
+        ctx.beginPath();ctx.arc(p.x,p.y,22,0,Math.PI*2);ctx.fill();
+    };
+    canvas.addEventListener('pointerdown',e=>{
+        drawing=true;canvas.setPointerCapture(e.pointerId);scratch(e);
+    });
+    canvas.addEventListener('pointermove',scratch);
+    const stop=()=>{drawing=false;checkScratch();};
+    canvas.addEventListener('pointerup',stop);
+    canvas.addEventListener('pointercancel',stop);
+    function checkScratch(){
+        const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+        let transparent=0;
+        for(let i=3;i<pixels.length;i+=16) if(pixels[i]===0) transparent++;
+        if(transparent/(pixels.length/16)>.34){
+            cleared=true;canvas.style.transition='opacity .55s';canvas.style.opacity='0';
+            setTimeout(()=>{canvas.style.display='none';},600);
+        }
+    }
+    scratchReady=true;
+}
+
+// تكوين نجوم متحركة عشوائية داخل مساحة المشهد
+let starsCreated=false;
+function setupStarScene(){
+    if(starsCreated) return;
+    const scene=document.getElementById('star-scene');
+    for(let i=0;i<38;i++){
+        const star=document.createElement('span');
+        star.className='star-point';
+        star.style.left=(5+Math.random()*90)+'%';
+        star.style.top=(7+Math.random()*84)+'%';
+        star.style.animationDelay=(Math.random()*2)+'s';
+        scene.appendChild(star);
+    }
+    starsCreated=true;
+}
+function revealStarMessage(){
+    document.getElementById('star-message').classList.add('show');
+    document.getElementById('star-message').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
 </script>
 </body>
 </html>
